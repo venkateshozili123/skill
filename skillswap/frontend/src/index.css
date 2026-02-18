@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@config "../tailwind.config.js";
+
+/* Custom Base Styles */
+@layer base {
+  body {
+    @apply font-display text-gray-900 dark:text-gray-100 bg-background-light dark:bg-background-dark;
+  }
+}

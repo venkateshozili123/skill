@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Payment Successful - SkillSwap</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden transition-colors duration-300">
+<div class="layout-container flex h-full grow flex-col">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/10 px-6 md:px-10 py-4 bg-white dark:bg-background-dark/50 backdrop-blur-md sticky top-0 z-50">
+<div class="flex items-center gap-3 text-primary">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-2xl">swap_calls</span>
+</div>
+<h2 class="text-background-dark dark:text-white text-xl font-bold leading-tight tracking-tight">SkillSwap</h2>
+</div>
+<div class="flex gap-4">
+<button class="flex size-10 cursor-pointer items-center justify-center rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="size-10 rounded-full bg-primary/20 border-2 border-primary/10 flex items-center justify-center overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Close up profile picture of a male user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIHu1QS2RILwYMXN5dImHp7lJLhp-DSif4y5yOxucjoaqkWaFZX5rBzXTcLKLE7wccriyRnaTz8tcBiNQT0mxJK9j8rWEw6En3HBcyxrWN1a3s7EzZO0k7zObHIJ2D71690sfR_BiwnX7dJweLWId7jFWIiVftJcZOAAWRpTuYA6McGUPEQhSto7-hpejjgtfb5XAT1p3J8kJpw5tT5U09egsG9KwZKcKWChVrW8eYD-7Z8ClfZCDeCI8r8OZI62rfRV5lIO9pp2dG"/>
+</div>
+</div>
+</header>
+<main class="flex flex-1 justify-center py-12 px-4">
+<div class="layout-content-container flex flex-col max-w-[560px] flex-1">
+<div class="flex flex-col items-center text-center mb-10">
+<div class="mb-6 relative">
+<div class="absolute inset-0 bg-primary/20 blur-2xl rounded-full scale-150"></div>
+<div class="relative size-24 bg-primary text-white rounded-full flex items-center justify-center shadow-lg shadow-primary/30">
+<span class="material-symbols-outlined text-5xl">check_circle</span>
+</div>
+</div>
+<h1 class="text-background-dark dark:text-white text-4xl font-bold leading-tight mb-3">Payment Successful!</h1>
+<p class="text-slate-600 dark:text-slate-400 text-lg">Your payment was successful! Time to level up.</p>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-xl shadow-primary/5 border border-primary/10 overflow-hidden mb-8">
+<div class="p-6 border-b border-primary/5 bg-primary/5 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">receipt_long</span>
+<span class="font-semibold text-background-dark dark:text-white">Transaction Details</span>
+</div>
+<span class="text-sm font-medium text-primary bg-primary/10 px-3 py-1 rounded-full">#SK-10293</span>
+</div>
+<div class="p-6 space-y-6">
+<div class="flex items-center gap-4">
+<div class="size-14 rounded-lg overflow-hidden border-2 border-primary/10">
+<img alt="Sarah Jenkins Tutor" class="w-full h-full object-cover" data-alt="Professional portrait of Sarah Jenkins, a female tutor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqh2Og2WLexthliZV9Niml6kKJczhPSBmqta2nRH5W7uRVHqyH5EkfL1m0Xg-jHFOCQQ2_VXfAY3lZwxiRJNgOfeMMfgytw1s-bU7-O65N6TNQ_ac6VDlMR85AQZQfm08Wt6Rxlem48LL7r1sTYPChRFeWKjHIYvL4VSKBWQiI4td3chXZQVPLF-ki2OdPtgx61NERwIEizPD4lL2nWP9fwJlSHiXXgiOi6ixgYxJFt-MAG7PAIONTGcNoCBaVxpdZkIvmNB5WnGwb"/>
+</div>
+<div class="flex-1">
+<p class="text-slate-500 dark:text-slate-400 text-sm mb-0.5">Your Tutor</p>
+<p class="text-background-dark dark:text-white font-bold text-lg">Sarah Jenkins</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-4 border-t border-primary/5">
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider font-semibold mb-1">Package</p>
+<p class="text-background-dark dark:text-white font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">auto_stories</span>
+                                        5 Sessions
+                                    </p>
+</div>
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-xs uppercase tracking-wider font-semibold mb-1">Status</p>
+<p class="text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">verified</span>
+                                        Confirmed
+                                    </p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<button class="w-full flex items-center justify-center gap-2 h-14 bg-primary text-white text-lg font-bold rounded-xl hover:bg-primary/90 transition-all transform hover:scale-[1.02] active:scale-100 shadow-lg shadow-primary/25">
+<span class="material-symbols-outlined">calendar_month</span>
+                            Book your first session
+                        </button>
+<div class="flex gap-4">
+<button class="flex-1 flex items-center justify-center gap-2 h-12 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-xl">download</span>
+                                Receipt
+                            </button>
+<button class="flex-1 flex items-center justify-center gap-2 h-12 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+                                Dashboard
+                            </button>
+</div>
+</div>
+<p class="mt-8 text-center text-slate-500 text-sm">
+                        Need help? <a class="text-primary font-semibold hover:underline" href="#">Contact Support</a>
+</p>
+</div>
+</main>
+<footer class="py-8 px-6 border-t border-primary/5 bg-white dark:bg-background-dark/50 text-center">
+<p class="text-slate-500 text-sm">© 2024 SkillSwap Inc. All rights reserved.</p>
+</footer>
+</div>
+</div>
+</body></html>

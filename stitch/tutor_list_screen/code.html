@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SkillSwap - Find Verified Tutors</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full bg-white dark:bg-background-dark border-b border-slate-200 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16">
+<!-- Logo & Search -->
+<div class="flex items-center gap-8 flex-1">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-3xl font-bold">swap_calls</span>
+<h2 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">SkillSwap</h2>
+</div>
+<div class="hidden md:flex flex-1 max-w-md">
+<div class="relative w-full">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400 text-sm">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2 border border-slate-200 dark:border-slate-700 rounded-lg bg-slate-50 dark:bg-slate-800 focus:ring-primary focus:border-primary text-sm" placeholder="Search skills or tutors..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Nav Links & Profile -->
+<div class="flex items-center gap-6">
+<nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+<a class="hover:text-primary transition-colors text-primary border-b-2 border-primary py-5" href="#">Find Tutors</a>
+<a class="hover:text-primary transition-colors" href="#">Courses</a>
+<a class="hover:text-primary transition-colors" href="#">Community</a>
+</nav>
+<div class="flex items-center gap-3 border-l border-slate-200 dark:border-slate-800 pl-6">
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-background-dark"></span>
+</button>
+<div class="h-8 w-8 rounded-full bg-primary/10 border border-primary/20 overflow-hidden">
+<img alt="User Profile" class="h-full w-full object-cover" data-alt="Portrait of a young professional man smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdkRIqy6V5qBmad8A44a9ipCsA0Y6V90uLHSIpQ4r58SaLXnOeasnzkdQmWrQUt8RcHKQdDsJ5xsHRy1rGwPLT02AWCeK521Kp9EWvNRn6ftlggoJXBnfBMBfsdr-3VAK6hbKxy010sksGozC_5T1Vsd_yZUQnhTti8NcRwGcxPOEFkZOpCSR0APbYs7CstfR0dLpobvtH3cmoAVv7h0WDLeFoUP-dMfclyzqT3HKy-VnqWtRvDvcLHkFRmvqMHBxOkdSFNL_en4GR"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+<div class="flex flex-col lg:flex-row gap-8">
+<!-- Side Filters -->
+<aside class="w-full lg:w-64 flex-shrink-0 space-y-8">
+<div>
+<h3 class="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">Categories</h3>
+<div class="space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+<span class="text-sm text-slate-700 dark:text-slate-300 group-hover:text-primary transition-colors">Design</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+<span class="text-sm text-slate-700 dark:text-slate-300 group-hover:text-primary transition-colors">Development</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+<span class="text-sm text-slate-700 dark:text-slate-300 group-hover:text-primary transition-colors">Business</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+<span class="text-sm text-slate-700 dark:text-slate-300 group-hover:text-primary transition-colors">Marketing</span>
+</label>
+</div>
+</div>
+<div>
+<h3 class="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">Price Range</h3>
+<div class="px-2">
+<input class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary" type="range"/>
+<div class="flex justify-between mt-2 text-xs font-medium text-slate-500">
+<span>$20</span>
+<span>$150+</span>
+</div>
+</div>
+</div>
+<div>
+<h3 class="text-sm font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">Availability</h3>
+<div class="grid grid-cols-2 gap-2">
+<button class="px-3 py-2 rounded-lg border border-primary bg-primary/5 text-primary text-xs font-medium">Morning</button>
+<button class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-primary/50 text-slate-600 dark:text-slate-400 text-xs font-medium transition-all">Afternoon</button>
+<button class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-primary/50 text-slate-600 dark:text-slate-400 text-xs font-medium transition-all">Evening</button>
+<button class="px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-primary/50 text-slate-600 dark:text-slate-400 text-xs font-medium transition-all">Weekend</button>
+</div>
+</div>
+<div class="pt-4 border-t border-slate-200 dark:border-slate-800">
+<button class="w-full py-2 px-4 bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white rounded-lg text-sm font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                        Clear All Filters
+                    </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1">
+<!-- Sorting & Summary Header -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4">
+<div>
+<h1 class="text-2xl font-bold text-slate-900 dark:text-white">Verified Tutors</h1>
+<p class="text-sm text-slate-500 mt-1">Found 1,240 experts ready to help</p>
+</div>
+<div class="flex items-center gap-2 bg-white dark:bg-slate-800 p-1 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700">
+<button class="px-4 py-2 bg-primary text-white text-sm font-medium rounded-lg">Highest Rated</button>
+<button class="px-4 py-2 text-slate-600 dark:text-slate-400 text-sm font-medium rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700">Most Popular</button>
+<button class="px-4 py-2 text-slate-600 dark:text-slate-400 text-sm font-medium rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700">Price</button>
+</div>
+</div>
+<!-- Tutor Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Tutor Card 1 -->
+<div class="group bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5 hover:shadow-xl hover:border-primary/30 transition-all">
+<div class="flex items-start gap-4">
+<div class="relative flex-shrink-0">
+<div class="w-20 h-20 rounded-full bg-slate-200 overflow-hidden ring-4 ring-slate-50 dark:ring-slate-900">
+<img alt="Sarah Johnson" class="w-full h-full object-cover" data-alt="Portrait of a smiling professional woman in a blazer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1JBjevYiFk_WQl7EoaY_ltk-ms5lxLEPmHlJwyERUV2DOpr_Vjlk3y3oYJw9h7vnp7b7gXYXf5ZiOTaNHWkDIuv7wslLhq8CuXdoecGRAp0nlPSSVRaFHBkkmXnuwSQQ_RBMOdgNu_HdqfurD_H-oMT_Tdp-DtQ2zkGLPglemunEeB7yr6QLaJHrC6oH302ITAsWD8Q6EKfnn9LAWUmh5rnCtGYd1b5opQ7oTkiJqQheWt2XSP5jJycXdY3JAmhLX6LGB4pGJVSFs"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-primary text-white rounded-full p-1 border-2 border-white dark:border-slate-800">
+<span class="material-symbols-outlined text-[16px] leading-none block font-bold">verified</span>
+</div>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Sarah Johnson</h3>
+<p class="text-sm text-slate-500 font-medium">Senior Product Designer at Google</p>
+</div>
+<div class="text-right">
+<div class="text-lg font-bold text-primary">$85<span class="text-xs text-slate-400 font-normal">/hr</span></div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mt-3">
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider rounded">UI/UX Design</span>
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider rounded">Figma</span>
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider rounded">Career Coaching</span>
+</div>
+</div>
+</div>
+<p class="mt-4 text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                            Helping aspiring designers master industry-standard tools and build portfolios that get hired. Over 8 years of experience in Big Tech.
+                        </p>
+<div class="flex items-center gap-6 mt-5 py-3 border-y border-slate-100 dark:border-slate-700/50">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-yellow-500 filled-icon text-lg">star</span>
+<span class="text-sm font-bold text-slate-900 dark:text-white">4.9</span>
+<span class="text-xs text-slate-400 font-medium">(184)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-slate-400 text-lg">group</span>
+<span class="text-sm font-medium text-slate-600 dark:text-slate-300">342 Students</span>
+</div>
+</div>
+<div class="flex gap-3 mt-5">
+<button class="flex-1 py-2.5 bg-primary hover:bg-primary/90 text-white rounded-lg text-sm font-bold transition-all shadow-lg shadow-primary/20">Book Demo</button>
+<button class="flex-1 py-2.5 bg-slate-50 dark:bg-slate-700/50 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition-all">View Profile</button>
+</div>
+</div>
+<!-- Tutor Card 2 -->
+<div class="group bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5 hover:shadow-xl hover:border-primary/30 transition-all">
+<div class="flex items-start gap-4">
+<div class="relative flex-shrink-0">
+<div class="w-20 h-20 rounded-full bg-slate-200 overflow-hidden ring-4 ring-slate-50 dark:ring-slate-900">
+<img alt="Marcus Chen" class="w-full h-full object-cover" data-alt="Portrait of a friendly man with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4LhqJTl6Xx1h_7ZQGw4GVoZ43ZVJav8ypnOrZpL0s3Uh8-A32Hflvp9s9_kie1rxFeGRb7PtlbEKTYRi81DgIokooIWDWlzCcbWmm3JN7WDWgZWONYBjYYIgLHy9442L5qA2v0BRQkRJ84Cq48PCIFvOmjz9EvYmkJz4DAQj_NxKSpYMPK8WjNctHsJip5vy_tEnfklUPZrHZ1p0hULYdPdvMXfGUWaaDFK54RK92dgvJbWONLQVBSBIL_n6vF19P4msuLUMlymHE"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-primary text-white rounded-full p-1 border-2 border-white dark:border-slate-800">
+<span class="material-symbols-outlined text-[16px] leading-none block font-bold">verified</span>
+</div>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Marcus Chen</h3>
+<p class="text-sm text-slate-500 font-medium">Full-stack Engineer &amp; AI Expert</p>
+</div>
+<div class="text-right">
+<div class="text-lg font-bold text-primary">$120<span class="text-xs text-slate-400 font-normal">/hr</span></div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mt-3">
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider rounded">Python</span>
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider rounded">Machine Learning</span>
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider rounded">React</span>
+</div>
+</div>
+</div>
+<p class="mt-4 text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                            Specializing in building scalable web applications and integrating AI models. I help developers bridge the gap from junior to senior.
+                        </p>
+<div class="flex items-center gap-6 mt-5 py-3 border-y border-slate-100 dark:border-slate-700/50">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-yellow-500 filled-icon text-lg">star</span>
+<span class="text-sm font-bold text-slate-900 dark:text-white">5.0</span>
+<span class="text-xs text-slate-400 font-medium">(92)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-slate-400 text-lg">group</span>
+<span class="text-sm font-medium text-slate-600 dark:text-slate-300">128 Students</span>
+</div>
+</div>
+<div class="flex gap-3 mt-5">
+<button class="flex-1 py-2.5 bg-primary hover:bg-primary/90 text-white rounded-lg text-sm font-bold transition-all shadow-lg shadow-primary/20">Book Demo</button>
+<button class="flex-1 py-2.5 bg-slate-50 dark:bg-slate-700/50 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition-all">View Profile</button>
+</div>
+</div>
+<!-- Tutor Card 3 -->
+<div class="group bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5 hover:shadow-xl hover:border-primary/30 transition-all">
+<div class="flex items-start gap-4">
+<div class="relative flex-shrink-0">
+<div class="w-20 h-20 rounded-full bg-slate-200 overflow-hidden ring-4 ring-slate-50 dark:ring-slate-900">
+<img alt="Elena Rodriguez" class="w-full h-full object-cover" data-alt="Portrait of a young professional woman with curly hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQv8Yhdl1d6UjjWMW3hKPlJdNIGIshPJ5OKzs-mfq_HgAQpE4Bt4AGhUwODoydTr-HIovhHcajANlAXXcIn6UeYUHqvWL3NcT3jh280FGbTHMMzl_nKhzksBhgaF0RV3Cw17vF9qi8fSuU4Gx1HJFzICdPt0hSZN2UQ2yxHcK9C7_HChKHsZR9Elc817pDpQen-BYT-BXrpVB2B_4EgC0Ey8OYaeSGu8gBWhk5S8s9elCpG4ntb3hjL4yIOdZrJ9XawWj31iIDXakm"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-primary text-white rounded-full p-1 border-2 border-white dark:border-slate-800">
+<span class="material-symbols-outlined text-[16px] leading-none block font-bold">verified</span>
+</div>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">Elena Rodriguez</h3>
+<p class="text-sm text-slate-500 font-medium">Growth Marketing Strategist</p>
+</div>
+<div class="text-right">
+<div class="text-lg font-bold text-primary">$60<span class="text-xs text-slate-400 font-normal">/hr</span></div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mt-3">
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider rounded">SEO</span>
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider rounded">Content Strategy</span>
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider rounded">Ads</span>
+</div>
+</div>
+</div>
+<p class="mt-4 text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                            Expert in organic growth and performance marketing. Let's scale your personal brand or startup to the next level together.
+                        </p>
+<div class="flex items-center gap-6 mt-5 py-3 border-y border-slate-100 dark:border-slate-700/50">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-yellow-500 filled-icon text-lg">star</span>
+<span class="text-sm font-bold text-slate-900 dark:text-white">4.8</span>
+<span class="text-xs text-slate-400 font-medium">(215)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-slate-400 text-lg">group</span>
+<span class="text-sm font-medium text-slate-600 dark:text-slate-300">567 Students</span>
+</div>
+</div>
+<div class="flex gap-3 mt-5">
+<button class="flex-1 py-2.5 bg-primary hover:bg-primary/90 text-white rounded-lg text-sm font-bold transition-all shadow-lg shadow-primary/20">Book Demo</button>
+<button class="flex-1 py-2.5 bg-slate-50 dark:bg-slate-700/50 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition-all">View Profile</button>
+</div>
+</div>
+<!-- Tutor Card 4 -->
+<div class="group bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-5 hover:shadow-xl hover:border-primary/30 transition-all">
+<div class="flex items-start gap-4">
+<div class="relative flex-shrink-0">
+<div class="w-20 h-20 rounded-full bg-slate-200 overflow-hidden ring-4 ring-slate-50 dark:ring-slate-900">
+<img alt="David Miller" class="w-full h-full object-cover" data-alt="Portrait of a professional man in a white shirt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPYHQUNAqeZ2tODeOobgg4Vv5ika-EwgL6dFr32jkxN8I1XhcGIa4V42bCOPuijTp2JOn7BpiK4CqlrMzV259qu3M6UbUnS2hRVrLR7exA-hFWN31MDZkL1drvDwL1X7LT0gXA_xgODG1L3nfMGrpB5Q6gUkiA-vypvn8b6cN3K-yqWFBMBgz8we-wyC37Y_2c_eHRHaOx__qTA-SazU1-73wa1lEuwhVBYxydCe87LyHMr4XJVf9yr-20Fhrno9VoDkixbVFMlgkV"/>
+</div>
+<div class="absolute -bottom-1 -right-1 bg-primary text-white rounded-full p-1 border-2 border-white dark:border-slate-800">
+<span class="material-symbols-outlined text-[16px] leading-none block font-bold">verified</span>
+</div>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-primary transition-colors">David Miller</h3>
+<p class="text-sm text-slate-500 font-medium">Business Analyst &amp; MBA Coach</p>
+</div>
+<div class="text-right">
+<div class="text-lg font-bold text-primary">$95<span class="text-xs text-slate-400 font-normal">/hr</span></div>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 mt-3">
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider rounded">Analytics</span>
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider rounded">Finance</span>
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold uppercase tracking-wider rounded">SQL</span>
+</div>
+</div>
+</div>
+<p class="mt-4 text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                            Practical insights into data-driven decision making and financial modeling. Let's make complex business concepts simple.
+                        </p>
+<div class="flex items-center gap-6 mt-5 py-3 border-y border-slate-100 dark:border-slate-700/50">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-yellow-500 filled-icon text-lg">star</span>
+<span class="text-sm font-bold text-slate-900 dark:text-white">4.7</span>
+<span class="text-xs text-slate-400 font-medium">(142)</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-slate-400 text-lg">group</span>
+<span class="text-sm font-medium text-slate-600 dark:text-slate-300">210 Students</span>
+</div>
+</div>
+<div class="flex gap-3 mt-5">
+<button class="flex-1 py-2.5 bg-primary hover:bg-primary/90 text-white rounded-lg text-sm font-bold transition-all shadow-lg shadow-primary/20">Book Demo</button>
+<button class="flex-1 py-2.5 bg-slate-50 dark:bg-slate-700/50 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-bold hover:bg-slate-100 dark:hover:bg-slate-700 transition-all">View Profile</button>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-12 flex justify-center">
+<nav class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-primary hover:border-primary transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-white font-bold text-sm">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:text-primary hover:border-primary transition-all text-sm font-medium">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:text-primary hover:border-primary transition-all text-sm font-medium">3</button>
+<span class="px-2 text-slate-400">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:text-primary hover:border-primary transition-all text-sm font-medium">12</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 text-slate-400 hover:text-primary hover:border-primary transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</nav>
+</div>
+</div>
+</div>
+</main>
+<footer class="bg-white dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 py-12 mt-12">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined font-bold">swap_calls</span>
+<span class="font-bold text-slate-900 dark:text-white">SkillSwap</span>
+</div>
+<div class="flex gap-8 text-sm text-slate-500 dark:text-slate-400">
+<a class="hover:text-primary" href="#">About</a>
+<a class="hover:text-primary" href="#">Terms</a>
+<a class="hover:text-primary" href="#">Privacy</a>
+<a class="hover:text-primary" href="#">Support</a>
+</div>
+<p class="text-sm text-slate-400">© 2024 SkillSwap Inc. All rights reserved.</p>
+</div>
+</div>
+</footer>
+</body></html>

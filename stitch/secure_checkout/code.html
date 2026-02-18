@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SkillSwap Checkout</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab {
+            border-bottom: 2px solid #2463eb;
+            color: #2463eb;
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex items-center justify-center p-4">
+<!-- Modal Overlay Backdrop -->
+<div class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-0"></div>
+<!-- Checkout Modal Container -->
+<div class="relative z-10 w-full max-w-[960px] bg-white dark:bg-slate-900 rounded-xl shadow-2xl flex flex-col md:flex-row overflow-hidden border border-slate-200 dark:border-slate-800">
+<!-- Left Side: Order Summary -->
+<div class="w-full md:w-[380px] bg-slate-50 dark:bg-slate-800/50 p-8 border-r border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-2 mb-10">
+<div class="bg-primary p-1.5 rounded-lg text-white">
+<span class="material-symbols-outlined text-xl">school</span>
+</div>
+<h2 class="text-lg font-bold tracking-tight">SkillSwap</h2>
+</div>
+<div class="space-y-6">
+<div>
+<p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">Order Summary</p>
+<div class="flex items-start gap-4 mb-4">
+<div class="size-16 rounded-lg bg-cover bg-center shrink-0 border border-slate-200 dark:border-slate-700" data-alt="Digital design interface with colorful elements" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD9zs8cTwcuCSqd3zucRq-kYqhTpzYMoWT-936-E0xxSNsJmXgMnMzjNHeowOQLdqYfKQJhIlOA7e8EWptP4LvW0xAvNqeVx6TMWj6RB123JPDXBq1V-NCnbmKMu3T9DMzwyo-7xO-_zwlrGgf3zoFaZtiLHDnJSwDH3zzuCKHBnnvBbTq2MbU7Kh8e8VEjQXTzMsspB3i_yg9UHkIK_OBqdmhtXORVBiqd2-MDI7W-bYjX_-HLCIBwjcRX2QfDGZddfw8pSvlhJbst')">
+</div>
+<div class="flex-1">
+<h3 class="font-semibold text-sm leading-tight">Advanced UI Design Workshop</h3>
+<p class="text-xs text-slate-500 mt-1">SkillSwap Pro Series</p>
+</div>
+<p class="font-semibold text-sm">$49.00</p>
+</div>
+</div>
+<div class="pt-6 border-t border-slate-200 dark:border-slate-700 space-y-3">
+<div class="flex justify-between text-sm">
+<span class="text-slate-500">Subtotal</span>
+<span class="font-medium">$49.00</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-slate-500">Tax (0%)</span>
+<span class="font-medium">$0.00</span>
+</div>
+<div class="flex justify-between text-lg font-bold pt-2">
+<span>Total</span>
+<span class="text-primary">$49.00</span>
+</div>
+</div>
+<div class="bg-primary/10 dark:bg-primary/20 p-4 rounded-lg flex items-start gap-3 mt-8">
+<span class="material-symbols-outlined text-primary text-xl">verified_user</span>
+<div>
+<p class="text-xs font-semibold text-primary uppercase tracking-tight">100% Secure Transaction</p>
+<p class="text-[11px] text-slate-600 dark:text-slate-400 mt-0.5 leading-relaxed">Your data is encrypted and protected by industry-standard Stripe security.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Side: Payment Methods -->
+<div class="flex-1 p-8">
+<header class="flex items-center justify-between mb-8">
+<h1 class="text-xl font-bold">Payment Method</h1>
+<button class="text-slate-400 hover:text-slate-600 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</header>
+<!-- Tabs -->
+<div class="flex gap-8 border-b border-slate-200 dark:border-slate-800 mb-8">
+<button class="flex items-center gap-2 pb-4 font-semibold text-sm active-tab">
+<span class="material-symbols-outlined text-xl">credit_card</span>
+                    Card
+                </button>
+<button class="flex items-center gap-2 pb-4 font-semibold text-sm text-slate-400 hover:text-slate-600">
+<span class="material-symbols-outlined text-xl">account_balance_wallet</span>
+                    UPI
+                </button>
+<button class="flex items-center gap-2 pb-4 font-semibold text-sm text-slate-400 hover:text-slate-600">
+<span class="material-symbols-outlined text-xl">wallet</span>
+                    Wallets
+                </button>
+</div>
+<!-- Form -->
+<form class="space-y-5">
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase text-slate-500 tracking-wide">Card Information</label>
+<div class="relative group">
+<input class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg py-3 px-4 pl-12 focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none" placeholder="Card number" type="text" value="4242 4242 4242 4242"/>
+<div class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+<span class="material-symbols-outlined text-xl">credit_card</span>
+</div>
+<div class="absolute right-4 top-1/2 -translate-y-1/2">
+<img alt="Visa" class="h-4" data-alt="Visa credit card company logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC9hZT9dWMX9B4wyn-oCMd8L_D_tt3Kz9AelpQKX-T-UpA0bcLpjbIrBFF1FUR5mvU3tJRnhbArk6rEfZDQ15_qi3XaJXDpsDdCh2uVpIhMWfKJ9ElPzBkGpoyQyYvSPAHUj_bGujEutn4QdeWjz2LK9qOUXDWXqnE2myKValyWiTPitlqOqIUAP9OzmI1cTwr1tT8tkrW_cURWTk1JWk1NfT7Avaf9wivHh18VY_eBkGcVtF66wlGON0RP9Wqdg4hhb_kZRZ5QA4G"/>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<input class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg py-3 px-4 focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none" placeholder="MM / YY" type="text"/>
+</div>
+<div class="space-y-2 relative">
+<input class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg py-3 px-4 focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none" placeholder="CVC" type="password"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400">
+<span class="material-symbols-outlined text-xl">help</span>
+</div>
+</div>
+</div>
+<div class="space-y-2 pt-2">
+<label class="text-xs font-bold uppercase text-slate-500 tracking-wide">Cardholder Name</label>
+<input class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg py-3 px-4 focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none" placeholder="Full name on card" type="text"/>
+</div>
+<div class="flex items-center gap-3 pt-2">
+<input class="size-4 rounded border-slate-300 text-primary focus:ring-primary" id="save-card" type="checkbox"/>
+<label class="text-sm text-slate-600 dark:text-slate-400" for="save-card">Securely save my card for future payments</label>
+</div>
+<!-- Pay Button -->
+<button class="w-full bg-primary hover:bg-blue-700 text-white font-bold py-4 rounded-lg shadow-lg shadow-primary/30 flex items-center justify-center gap-2 transition-all mt-6 active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined text-xl">lock</span>
+                    Pay $49.00
+                </button>
+<p class="text-center text-[11px] text-slate-400 mt-4 px-6">
+                    By confirming your purchase, you agree to SkillSwap's <a class="underline hover:text-slate-600" href="#">Terms of Service</a> and <a class="underline hover:text-slate-600" href="#">Privacy Policy</a>.
+                </p>
+</form>
+<!-- Stripe Branding -->
+<div class="mt-10 flex items-center justify-center gap-4 border-t border-slate-100 dark:border-slate-800 pt-6">
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Powered by</span>
+<div class="flex items-center text-[#635bff]">
+<!-- Simple stripe-like logo representation using icon and text -->
+<span class="font-black text-2xl italic tracking-tighter">stripe</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Hidden mobile overlay triggers etc could go here -->
+</body></html>

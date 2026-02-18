@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SkillSwap - Tutor Session Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased font-display">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 lg:px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">swap_calls</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight">SkillSwap</h2>
+</div>
+<label class="hidden md:flex flex-col min-w-40 h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full bg-slate-100 dark:bg-slate-800">
+<div class="text-slate-500 flex items-center justify-center pl-4">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 border-none bg-transparent focus:ring-0 h-full placeholder:text-slate-500 px-4 pl-2 text-sm font-normal" placeholder="Search sessions..."/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-4 items-center">
+<div class="flex gap-2">
+<button class="flex size-10 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 transition-colors">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<button class="flex size-10 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+</div>
+<div class="h-10 w-[1px] bg-slate-200 dark:bg-slate-800 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-bold text-slate-900 dark:text-white">Alex Rivera</p>
+<p class="text-xs text-slate-500">Premium Tutor</p>
+</div>
+<img alt="Tutor Profile" class="size-10 rounded-full object-cover border-2 border-primary/20" data-alt="Professional tutor headshot profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBMoKluODIhf31-6fmiQ93BoJ_PhDffS5t3RrXjaag0bBpbIYqqpVibI1V6lK9xmG9yDp22sAey3vdjsaqvM4Ln1BIh9VXXzvoaIAM65Msfv-UtaGWbJ24ocFXYbodzhUW8sW3By90M4f4W8qEMSPNPC6oWiy3cKTU8j0iyd7zRr5kHqSpZ_Ux5nQaMqIWIJK1MPZa7v1KeWsIIfBOAnulYcur4-uACZbk1L0FX800tEe5WM5GPF9120Hkjlp_ECFMF4h3ecYF1iair"/>
+</div>
+</div>
+</header>
+<main class="flex-1 max-w-[1440px] mx-auto w-full p-4 lg:p-8">
+<!-- Dashboard Header & Stats -->
+<div class="mb-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+<div>
+<h1 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Session Management</h1>
+<p class="text-slate-500 mt-1 text-lg">Manage your teaching schedule and student interactions.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+                                Calendar View
+                            </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-semibold hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                                Create Session
+                            </button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<p class="text-sm font-medium text-slate-500">Total Hours Taught</p>
+<span class="material-symbols-outlined text-primary">history_edu</span>
+</div>
+<p class="text-3xl font-bold text-slate-900 dark:text-white">128h</p>
+<p class="text-xs text-green-600 mt-2 flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +12h this month
+                            </p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<p class="text-sm font-medium text-slate-500">Active Students</p>
+<span class="material-symbols-outlined text-primary">group</span>
+</div>
+<p class="text-3xl font-bold text-slate-900 dark:text-white">14</p>
+<p class="text-xs text-slate-500 mt-2 font-medium">Across 5 subjects</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<p class="text-sm font-medium text-slate-500">Pending Requests</p>
+<span class="material-symbols-outlined text-orange-500">pending_actions</span>
+</div>
+<p class="text-3xl font-bold text-slate-900 dark:text-white">3</p>
+<p class="text-xs text-orange-600 mt-2 font-medium flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">priority_high</span> Action required
+                            </p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-2">
+<p class="text-sm font-medium text-slate-500">Earnings (MTD)</p>
+<span class="material-symbols-outlined text-green-500">payments</span>
+</div>
+<p class="text-3xl font-bold text-slate-900 dark:text-white">$3,240</p>
+<p class="text-xs text-green-600 mt-2 flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span> 8% vs last month
+                            </p>
+</div>
+</div>
+</div>
+<!-- Main Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left/Main Column: Upcoming Sessions -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<section>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<h2 class="text-xl font-bold text-slate-900 dark:text-white">Upcoming Sessions</h2>
+<span class="px-2 py-0.5 bg-primary/10 text-primary text-xs font-bold rounded-full">4 TODAY</span>
+</div>
+<button class="text-sm text-primary font-semibold hover:underline">View all</button>
+</div>
+<!-- Session Cards Container -->
+<div class="flex flex-col gap-4">
+<!-- Active/Now Session -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border-l-4 border-l-primary border border-slate-200 dark:border-slate-800 p-5 shadow-md relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-3">
+<span class="flex items-center gap-1 bg-primary/10 text-primary px-2 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider animate-pulse">
+<span class="size-1.5 bg-primary rounded-full"></span> Live Now
+                                        </span>
+</div>
+<div class="flex flex-col sm:flex-row gap-5 items-start sm:items-center">
+<img alt="Student" class="size-14 rounded-lg object-cover" data-alt="Student profile photo for session" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRKcVw03fNjMzLs03K3KA-wmpytTjxaE7XVvepppLnH9sg4H3fbFm_FHvwS23BHaKASuE6KFq0cWdyMzNQ57MlSgtnxDiLqqHbvpLeg_vkmTPLnp2vFO19kCwE577vHAzYFADcjatIXVSt5l_YrKat551xJm1SsQ3BD1DTTjRFaSHd0AXrynuIQWzKfT0lSJiWfdsoTC9aIIhLx1TgfV4XP0jZC3k57KMqnKHZzsQ20syiMi53tQzx1IN0VmGli3modkcsvitkyPaN"/>
+<div class="flex-1">
+<div class="flex items-center gap-2">
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">Marcus Thompson</h3>
+<span class="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-500 text-xs rounded">Advanced Physics</span>
+</div>
+<div class="flex flex-wrap gap-4 mt-1 text-sm text-slate-500">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 10:00 AM - 11:30 AM (90m)</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">topic</span> Quantum Mechanics Intro</span>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+<a class="px-4 py-2 text-primary font-semibold text-sm hover:bg-primary/5 rounded-lg text-center" href="#">Prepare</a>
+<button class="px-6 py-2 bg-primary text-white font-bold rounded-lg hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">play_circle</span>
+                                                Start Session
+                                            </button>
+</div>
+</div>
+</div>
+<!-- Normal Upcoming Session -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:border-slate-300 transition-all">
+<div class="flex flex-col sm:flex-row gap-5 items-start sm:items-center">
+<img alt="Student" class="size-14 rounded-lg object-cover" data-alt="Student profile photo for session" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKeYXs-T8fOChngDNc8njBgFIBWg4I9sOOG-bzInxOK8qW5bDBCwuGBtambbvHuxaJqZ95Qt9UgM_Ii9lQFzm27F3Ylvu5wO6fE0nr7hJYzA4Xj1TjJyguIqn87SkZJqjQ5JxPgpRJailLE33Vz-o4CZx8-rUFRP_vos6tQsAhdNMtRBRYF0k-vsPvQlzvCOmaNkWVsJr8XuU6WJLkhq7iozowtmO95689k10k8cHeuM0YASTYf4cwLXojZs4-3d89MYxZ09ApU3qf"/>
+<div class="flex-1">
+<div class="flex items-center gap-2">
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">Sarah Chen</h3>
+<span class="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-500 text-xs rounded">UI/UX Design</span>
+</div>
+<div class="flex flex-wrap gap-4 mt-1 text-sm text-slate-500">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 01:00 PM - 02:00 PM</span>
+<span class="flex items-center gap-1 text-primary/80 font-medium">Starts in 2h 15m</span>
+</div>
+</div>
+<div class="flex gap-2 w-full sm:w-auto">
+<a class="flex-1 sm:flex-none px-4 py-2 border border-slate-200 dark:border-slate-700 font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg text-center" href="#">Prepare</a>
+<button class="flex-1 sm:flex-none px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-400 font-bold rounded-lg cursor-not-allowed">
+                                                Not Started
+                                            </button>
+</div>
+</div>
+</div>
+<!-- Normal Upcoming Session -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm hover:border-slate-300 transition-all">
+<div class="flex flex-col sm:flex-row gap-5 items-start sm:items-center">
+<img alt="Student" class="size-14 rounded-lg object-cover" data-alt="Student profile photo for session" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAmnXO7rxuixokaZt4ZmNojKXJ6yAytk5jW-Xfs7bdw467Z712pOw-Wox3FabxAITYCBFXOTFtsSNgy0sMLrC9yjOCSxWm9zKN7OKvhMvrC4v6C2IXnZr1woLkdFlXAgHEmgpHEMhn0TeClR4r71hg32tXAwqysC-sMdZqa_khjVDto2wMRSIgF3GjHRkF5iJJDSsvM6usTneFGC7FiMQZgVDRJEslei4CZy9Wwj_atPqlIZvc6QmDKYF6-R1zOZqTmEMnA-3RWy62"/>
+<div class="flex-1">
+<div class="flex items-center gap-2">
+<h3 class="font-bold text-slate-900 dark:text-white text-lg">James Wilson</h3>
+<span class="px-2 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-500 text-xs rounded">Web Development</span>
+</div>
+<div class="flex flex-wrap gap-4 mt-1 text-sm text-slate-500">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 04:30 PM - 05:30 PM</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">topic</span> React State Management</span>
+</div>
+</div>
+<div class="flex gap-2 w-full sm:w-auto">
+<a class="flex-1 sm:flex-none px-4 py-2 border border-slate-200 dark:border-slate-700 font-semibold text-sm hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg text-center" href="#">Prepare</a>
+<button class="flex-1 sm:flex-none px-4 py-2 bg-slate-100 dark:bg-slate-800 text-slate-400 font-bold rounded-lg cursor-not-allowed">
+                                                Not Started
+                                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Past Sessions Log (Secondary) -->
+<section>
+<div class="flex items-center justify-between mb-4 mt-4">
+<h2 class="text-xl font-bold text-slate-900 dark:text-white">Recent Activity</h2>
+<button class="text-sm text-primary font-semibold hover:underline">View History</button>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+<table class="w-full text-left text-sm">
+<thead class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 font-medium">
+<tr>
+<th class="px-6 py-3">Student</th>
+<th class="px-6 py-3">Subject</th>
+<th class="px-6 py-3">Date</th>
+<th class="px-6 py-3">Rating</th>
+<th class="px-6 py-3 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr>
+<td class="px-6 py-4 font-semibold">Emily Watson</td>
+<td class="px-6 py-4">Calculus III</td>
+<td class="px-6 py-4">Oct 12, 2023</td>
+<td class="px-6 py-4">
+<div class="flex text-yellow-400">
+<span class="material-symbols-outlined text-[16px] fill-1">star</span>
+<span class="material-symbols-outlined text-[16px] fill-1">star</span>
+<span class="material-symbols-outlined text-[16px] fill-1">star</span>
+<span class="material-symbols-outlined text-[16px] fill-1">star</span>
+<span class="material-symbols-outlined text-[16px] fill-1">star</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:text-primary/70 font-medium">Notes</button>
+</td>
+</tr>
+<tr>
+<td class="px-6 py-4 font-semibold">David Kim</td>
+<td class="px-6 py-4">Python Basics</td>
+<td class="px-6 py-4">Oct 11, 2023</td>
+<td class="px-6 py-4">
+<div class="flex text-yellow-400">
+<span class="material-symbols-outlined text-[16px] fill-1">star</span>
+<span class="material-symbols-outlined text-[16px] fill-1">star</span>
+<span class="material-symbols-outlined text-[16px] fill-1">star</span>
+<span class="material-symbols-outlined text-[16px] fill-1">star</span>
+<span class="material-symbols-outlined text-[16px]">star</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-primary hover:text-primary/70 font-medium">Notes</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Right Column: Pending Requests -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<section>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<h2 class="text-xl font-bold text-slate-900 dark:text-white">New Requests</h2>
+<span class="bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 text-xs font-bold px-2 py-0.5 rounded-full">3</span>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Request Item 1 -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+<div class="flex gap-4 mb-4">
+<img alt="Student" class="size-12 rounded-full object-cover" data-alt="Potential student profile for request" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQFSI_t4YHpQqRy6Dnhs5T74erFgZibXQmjHs5aFPFAoF_K2iHlWy2g4s1OH93cfcunDCF5t1T-hh77co9oYjjFZFy5e2zy2HrqcN8hy5rVWCH7GIi7tLmVzEfxDymGAEXkGUmLHT-dE01heWhZG7LV8DPaJAaBnfFDB0Xie-W0cApUEimLvle5ufbjf36aFl8RsIDkLYHTAHdXcFVLsdOJTWSklxYMRPnedED1SN10RJISZn-yzpQkxntBzAL4OnMLH10dIEJnrAn"/>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white">Elena Rodriguez</h4>
+<p class="text-xs text-slate-500">Requested for Tomorrow, 3PM</p>
+</div>
+</div>
+<div class="bg-slate-50 dark:bg-slate-800/50 rounded-lg p-3 mb-4">
+<p class="text-xs text-slate-400 uppercase font-bold tracking-wider mb-1">Topic</p>
+<p class="text-sm font-medium text-slate-700 dark:text-slate-300">Organic Chemistry: Molecular Orbitals</p>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-2 px-3 border border-red-200 dark:border-red-900/30 text-red-600 dark:text-red-400 text-sm font-bold rounded-lg hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors">
+                                            Decline
+                                        </button>
+<button class="flex-1 py-2 px-3 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90 transition-all shadow-md shadow-primary/10">
+                                            Accept
+                                        </button>
+</div>
+</div>
+<!-- Request Item 2 -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
+<div class="flex gap-4 mb-4">
+<img alt="Student" class="size-12 rounded-full object-cover" data-alt="Potential student profile for request" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2bg88ncvhbovaVjxx8Tht3kGszWa7ySlNNDEVgf8FVLkNqjinXSNt-ossRzX9XM0UVkNZlgmHYvswEkuC_dgobYUO4CxlIXwXMhptBaQiYN52IZ4xd8X5a2L3kVlxBBiBqYtZk_-VX0lrMsxMiQBP3qnvp38VX8PSkExncCuf4yQWU6JQ9Vq5ems8lk5IQ5tW4NCl63mPoVqfc9eZGfh99E1NLCvcOHjTKfW1X1IiHvNxBLdswbonNgUDil7s2b0a93S9rbxvlBe4"/>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white">Liam Patel</h4>
+<p class="text-xs text-slate-500">Requested for Oct 15, 10AM</p>
+</div>
+</div>
+<div class="bg-slate-50 dark:bg-slate-800/50 rounded-lg p-3 mb-4">
+<p class="text-xs text-slate-400 uppercase font-bold tracking-wider mb-1">Topic</p>
+<p class="text-sm font-medium text-slate-700 dark:text-slate-300">Data Structures: Graph Theory</p>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-2 px-3 border border-red-200 dark:border-red-900/30 text-red-600 dark:text-red-400 text-sm font-bold rounded-lg hover:bg-red-50 dark:hover:bg-red-900/10 transition-colors">
+                                            Decline
+                                        </button>
+<button class="flex-1 py-2 px-3 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90 transition-all shadow-md shadow-primary/10">
+                                            Accept
+                                        </button>
+</div>
+</div>
+<!-- Mini Calendar Widget/Summary -->
+<div class="mt-4 p-5 rounded-xl bg-primary/5 border border-primary/20 dark:border-primary/10">
+<h4 class="text-sm font-bold text-primary mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">auto_awesome</span>
+                                        Smart Schedule Tip
+                                    </h4>
+<p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                                        You have a 2-hour gap between your 1 PM and 4:30 PM sessions today. Consider adding a "Quick Sync" slot for emergency exam prep!
+                                    </p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar (Mobile Only) -->
+<div class="lg:hidden fixed bottom-0 left-0 right-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-6 py-3 flex justify-around items-center z-50">
+<button class="flex flex-col items-center text-primary">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-[10px] font-bold mt-1">Schedule</span>
+</button>
+<div class="relative -top-6">
+<button class="size-12 bg-primary text-white rounded-full shadow-lg shadow-primary/40 flex items-center justify-center">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<button class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-bold mt-1">Students</span>
+</button>
+<button class="flex flex-col items-center text-slate-400">
+<span class="material-symbols-outlined">wallet</span>
+<span class="text-[10px] font-bold mt-1">Earnings</span>
+</button>
+</div>
+</div>
+</div>
+</body></html>

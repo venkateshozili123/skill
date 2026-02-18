@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SkillSwap - Learner Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav {
+            background-color: #e7ebf3;
+            color: #2463eb;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#0e121b]">
+<div class="flex min-h-screen">
+<!-- Sidebar Navigation -->
+<aside class="w-64 border-r border-gray-200 bg-white flex flex-col fixed h-full">
+<div class="p-6">
+<div class="flex items-center gap-3">
+<div class="bg-primary rounded-lg size-10 flex items-center justify-center text-white">
+<span class="material-symbols-outlined">swap_calls</span>
+</div>
+<div class="flex flex-col">
+<h1 class="text-lg font-bold leading-tight tracking-tight">SkillSwap</h1>
+<p class="text-[#4d6599] text-xs font-medium uppercase tracking-wider">Learner Portal</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl active-nav" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-semibold">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50 transition-colors" href="#">
+<span class="material-symbols-outlined">book_4</span>
+<span class="text-sm font-medium">My Classes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50 transition-colors relative" href="#">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span class="text-sm font-medium">Messages</span>
+<span class="absolute right-3 top-3 w-2 h-2 bg-primary rounded-full"></span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50 transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-sm font-medium">Payment History</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-gray-600 hover:bg-gray-50 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-gray-100">
+<button class="w-full bg-primary text-white font-bold py-3 rounded-xl shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+<span class="text-sm">Book a Free Demo</span>
+</button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 flex-1">
+<!-- Header -->
+<header class="h-20 bg-white/80 backdrop-blur-md border-b border-gray-100 px-8 flex items-center justify-between sticky top-0 z-10">
+<div>
+<h2 class="text-2xl font-black text-[#0e121b] tracking-tight">Hello, Alex!</h2>
+<p class="text-[#4d6599] text-sm">Ready to learn today?</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-gray-400 hover:bg-gray-100 rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white"></span>
+</button>
+<div class="flex items-center gap-3 pl-4 border-l border-gray-100">
+<div class="text-right">
+<p class="text-sm font-bold">Alex Johnson</p>
+<p class="text-[10px] text-primary font-bold uppercase tracking-tighter">Pro Learner</p>
+</div>
+<img class="w-10 h-10 rounded-full object-cover ring-2 ring-primary/10" data-alt="User profile avatar showing a smiling person" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArKsqHIW_k6qcwSa7iuTmdWahQaZ4V1DErfYBt8bJ6zwguqgCsSEZZHqEDCZhJNpW6a2hvYyYoEpB3Uhsiw-d5YGUvTzS45SjHn2iK0hrNmaomzcXl-AGZx2hc9OeEAZsJDcIY_FeJ487oIBdmYI5J-jTCN3r1BR0nZ3y27C1tUeJjWofB9XiFyYw3lMSJ81c-SPp4N5ZtnVykpyGRLqzUsYxcLb2gzuhcdUrVf3Vx5CHGd9UivUT692X_o0d7nXwvpens5JRR1-82"/>
+</div>
+</div>
+</header>
+<div class="p-8 max-w-7xl mx-auto">
+<div class="grid grid-cols-12 gap-8">
+<!-- Left Column -->
+<div class="col-span-12 lg:col-span-8 space-y-8">
+<!-- Skills Learning Section -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold">Skills Learning</h3>
+<a class="text-primary text-sm font-semibold hover:underline" href="#">View all</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-xl bg-orange-100 flex items-center justify-center text-orange-600">
+<span class="material-symbols-outlined">palette</span>
+</div>
+<div>
+<p class="font-bold text-base">UI/UX Design</p>
+<p class="text-xs text-[#4d6599]">Next: Advanced Prototyping</p>
+</div>
+</div>
+<span class="text-sm font-bold text-primary">65%</span>
+</div>
+<div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 65%;"></div>
+</div>
+</div>
+<div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
+<div class="flex items-start justify-between mb-4">
+<div class="flex items-center gap-3">
+<div class="size-12 rounded-xl bg-blue-100 flex items-center justify-center text-blue-600">
+<span class="material-symbols-outlined">code</span>
+</div>
+<div>
+<p class="font-bold text-base">React Development</p>
+<p class="text-xs text-[#4d6599]">Next: Hooks deep dive</p>
+</div>
+</div>
+<span class="text-sm font-bold text-primary">40%</span>
+</div>
+<div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 40%;"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Recommended Tutors -->
+<section>
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold">Recommended Verified Tutors</h3>
+<div class="flex gap-2">
+<button class="p-1.5 rounded-lg border border-gray-200 hover:bg-gray-50"><span class="material-symbols-outlined text-sm">chevron_left</span></button>
+<button class="p-1.5 rounded-lg border border-gray-200 hover:bg-gray-50"><span class="material-symbols-outlined text-sm">chevron_right</span></button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Tutor Card 1 -->
+<div class="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-md transition-shadow group">
+<div class="relative h-40">
+<img class="w-full h-full object-cover" data-alt="Portrait of a female professional tutor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6jW8NdZuY0SBK3XuFGHwDKbgJ6AZrrtZdWqF4WA9oie0_mDS7VI_fiXm8IESwK4-79RsHBs2KXeZrfn75XGmCr4lUnMAUfc1LIAER6t5fWSrFU2FPHyawqTIUOPQAWZs0eJg9_QTLeZjajXMdOnZlzoHd6yk9UFLT1f2j0exNykBycurj3pPjh0KCvWkNMFXUXA4juhCvFiXGLetpD4qUVPKe8nIiUNY4A0eXx7H6xnKFbmlAizdWLeqiLXFnJdlUWjRYYaCYjc9I"/>
+<div class="absolute top-3 left-3 bg-white/90 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-yellow-500 text-sm fill-1">star</span>
+<span class="text-xs font-bold">4.9</span>
+</div>
+<div class="absolute top-3 right-3 bg-primary text-white p-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-sm">verified</span>
+</div>
+</div>
+<div class="p-4">
+<h4 class="font-bold text-gray-900">Sarah Jenkins</h4>
+<p class="text-xs text-[#4d6599] mb-3">Senior Product Designer @Meta</p>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-gray-100 text-[10px] font-bold rounded uppercase tracking-wider">UI Design</span>
+<span class="px-2 py-1 bg-gray-100 text-[10px] font-bold rounded uppercase tracking-wider">Figma</span>
+</div>
+<button class="w-full py-2 border border-primary text-primary text-sm font-bold rounded-xl hover:bg-primary hover:text-white transition-colors">Book Session</button>
+</div>
+</div>
+<!-- Tutor Card 2 -->
+<div class="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-md transition-shadow group">
+<div class="relative h-40">
+<img class="w-full h-full object-cover" data-alt="Portrait of a male professional instructor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADcZ9HNifuzYJjs6rujffZHKOHADID_QcO8Jieci3pG2tE222N2jctBsf4FjnrheuczOhIUw5ErPqZq8ABrC0d2yN9Yx05rjiA_L6YHCAUXFNehmoETRspubvNIMW9BHdCXBSbguRhDwIqYGIsVPrqDwGXJwaLZsc8h-Ux6GGmCQTf3fjHfpksr47xV_EV28sN_lCpEnjIsGKqS0x-25_PSaxGG4xI9x5mO2-CS3DAJyZ1mCI0JeUiyOt1QcUD48xx5JILcfW7REe1"/>
+<div class="absolute top-3 left-3 bg-white/90 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-yellow-500 text-sm fill-1">star</span>
+<span class="text-xs font-bold">4.8</span>
+</div>
+<div class="absolute top-3 right-3 bg-primary text-white p-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-sm">verified</span>
+</div>
+</div>
+<div class="p-4">
+<h4 class="font-bold text-gray-900">Michael Chen</h4>
+<p class="text-xs text-[#4d6599] mb-3">Principal Engineer @Google</p>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-gray-100 text-[10px] font-bold rounded uppercase tracking-wider">React</span>
+<span class="px-2 py-1 bg-gray-100 text-[10px] font-bold rounded uppercase tracking-wider">Node.js</span>
+</div>
+<button class="w-full py-2 border border-primary text-primary text-sm font-bold rounded-xl hover:bg-primary hover:text-white transition-colors">Book Session</button>
+</div>
+</div>
+<!-- Tutor Card 3 -->
+<div class="bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-md transition-shadow group">
+<div class="relative h-40">
+<img class="w-full h-full object-cover" data-alt="Portrait of a female coding instructor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5VY6Zylguc5LP72VECpfMbPysKx4GBb7TtsIsxE3ZnuHYA8BfPsHxMcqsuF74WH3e73iYnJW8dqh6FJoUEXwz6T1Ml0sowkoVbmNqIEQM6PMsXqMt6qW5BeMUFvSs98oT0QKNcZ1-8qR5J7FMxy8FKnLCkwH2xZbxY4tZPwcCG-xlsjQQlkzTpFDn59QZrEc05BSq2lOZ2MJHUZLeWNCNklPxrjIYKfnSMDwQGGY036DVHhgbXuCYRXB7FO0tVVILwJKKEdU1VOiH"/>
+<div class="absolute top-3 left-3 bg-white/90 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-yellow-500 text-sm fill-1">star</span>
+<span class="text-xs font-bold">5.0</span>
+</div>
+<div class="absolute top-3 right-3 bg-primary text-white p-1 rounded-full opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-sm">verified</span>
+</div>
+</div>
+<div class="p-4">
+<h4 class="font-bold text-gray-900">Elena Rodriguez</h4>
+<p class="text-xs text-[#4d6599] mb-3">UX Researcher @Airbnb</p>
+<div class="flex flex-wrap gap-2 mb-4">
+<span class="px-2 py-1 bg-gray-100 text-[10px] font-bold rounded uppercase tracking-wider">UX Research</span>
+<span class="px-2 py-1 bg-gray-100 text-[10px] font-bold rounded uppercase tracking-wider">Strategy</span>
+</div>
+<button class="w-full py-2 border border-primary text-primary text-sm font-bold rounded-xl hover:bg-primary hover:text-white transition-colors">Book Session</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column -->
+<div class="col-span-12 lg:col-span-4 space-y-8">
+<!-- Upcoming Sessions -->
+<section class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+<h3 class="text-lg font-bold mb-6">Upcoming Sessions</h3>
+<div class="space-y-6">
+<div class="flex gap-4 items-start relative pb-6 border-l-2 border-primary/20 ml-3 pl-6 last:border-0">
+<div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-primary border-4 border-white"></div>
+<div class="flex-1">
+<p class="text-[10px] font-bold text-primary uppercase mb-1">Today, 2:30 PM</p>
+<h4 class="font-bold text-gray-900">Advanced Figma Workflow</h4>
+<p class="text-xs text-[#4d6599] mb-3">with Sarah Jenkins</p>
+<button class="px-4 py-1.5 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primary/90 transition-colors">Join Class</button>
+</div>
+</div>
+<div class="flex gap-4 items-start relative pb-6 border-l-2 border-primary/20 ml-3 pl-6 last:border-0">
+<div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-primary/30 border-4 border-white"></div>
+<div class="flex-1">
+<p class="text-[10px] font-bold text-gray-400 uppercase mb-1">Tomorrow, 10:00 AM</p>
+<h4 class="font-bold text-gray-900">State Management in React</h4>
+<p class="text-xs text-[#4d6599] mb-3">with Michael Chen</p>
+<button class="px-4 py-1.5 bg-gray-100 text-gray-500 text-xs font-bold rounded-lg cursor-not-allowed">Ready Soon</button>
+</div>
+</div>
+<div class="flex gap-4 items-start relative pb-6 border-l-2 border-primary/20 ml-3 pl-6 last:border-0">
+<div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-primary/30 border-4 border-white"></div>
+<div class="flex-1">
+<p class="text-[10px] font-bold text-gray-400 uppercase mb-1">Wed, Oct 25, 4:00 PM</p>
+<h4 class="font-bold text-gray-900">User Interview Techniques</h4>
+<p class="text-xs text-[#4d6599] mb-3">with Elena Rodriguez</p>
+<button class="px-4 py-1.5 bg-gray-100 text-gray-500 text-xs font-bold rounded-lg cursor-not-allowed">Ready Soon</button>
+</div>
+</div>
+</div>
+<button class="w-full mt-4 py-2 bg-gray-50 text-gray-600 text-sm font-bold rounded-xl hover:bg-gray-100 transition-colors">View Full Schedule</button>
+</section>
+<!-- Activity Summary -->
+<section class="bg-primary/5 p-6 rounded-2xl border border-primary/10">
+<h3 class="text-sm font-bold text-primary uppercase tracking-widest mb-4">Learning Stats</h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="text-center">
+<p class="text-3xl font-black text-primary">12</p>
+<p class="text-[10px] font-bold text-[#4d6599] uppercase">Hours Learned</p>
+</div>
+<div class="text-center border-l border-primary/10">
+<p class="text-3xl font-black text-primary">4</p>
+<p class="text-[10px] font-bold text-[#4d6599] uppercase">Sessions Done</p>
+</div>
+</div>
+</section>
+<!-- Promotion Card -->
+<div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-[#1e4db7] p-6 text-white">
+<div class="relative z-10">
+<h3 class="text-lg font-bold mb-2">Want to teach?</h3>
+<p class="text-sm text-primary-100 mb-4 opacity-90">Share your expertise and earn money while helping others grow.</p>
+<button class="px-4 py-2 bg-white text-primary text-xs font-bold rounded-lg hover:bg-gray-50 transition-colors">Become a Tutor</button>
+</div>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-white/10 text-[120px] select-none">school</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

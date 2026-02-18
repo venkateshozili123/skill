@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SkillSwap - Tutor Earnings Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-size: 24px; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 lg:px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-primary">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">swap_calls</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-xl font-bold leading-tight tracking-tight">SkillSwap</h2>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Dashboard</a>
+<a class="text-primary text-sm font-semibold border-b-2 border-primary py-4 -mb-4" href="#">Earnings</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Students</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex flex-1 justify-end gap-4 items-center">
+<label class="hidden sm:flex flex-col min-w-40 h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-xl h-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+<div class="text-slate-400 flex items-center justify-center pl-3">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="w-full bg-transparent border-none focus:ring-0 text-sm px-2 text-slate-900 dark:text-white placeholder:text-slate-400" placeholder="Search transactions..." value=""/>
+</div>
+</label>
+<button class="flex items-center justify-center rounded-xl size-10 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+</button>
+<div class="h-10 w-10 rounded-full border-2 border-primary overflow-hidden">
+<img alt="Tutor Profile" class="h-full w-full object-cover" data-alt="Professional portrait of a male tutor smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIpxw6ViFPZL0FkKxwhajtm8WEQ-8A9Bl9zy0BiaBex7icE57T1AvecU2BLTcvcel5wxyrqcDYyXz_ttXIbVjkT4Zx2nlKLuI8BoMZxEITG0t9fnb5oDTTGhA5vgrKqPMRR3hl26arAoq19VoOwLrnY3gXTVcurbsYzkLImX9QS1G4W39ySpePX632kQ3cjr8mO7EXpLCJvjLkBpCD5OAp69NrzaAR8_vtohoeYpwUlrXmsma8iwsVZ-MX7uNyYzpK8_zC9I7WHbqy"/>
+</div>
+</div>
+</header>
+<main class="flex-1 max-w-7xl mx-auto w-full px-4 lg:px-10 py-8">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+<div class="flex flex-col gap-2">
+<h1 class="text-slate-900 dark:text-white text-4xl font-extrabold tracking-tight">Earnings Dashboard</h1>
+<p class="text-slate-500 dark:text-slate-400 text-lg">Great job this month, Alex! Your expertise is making an impact.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+<span>Last 30 Days</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export</span>
+</button>
+</div>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="bg-white dark:bg-slate-900 rounded-xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-4">
+<div class="p-2 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="text-green-600 dark:text-green-400 text-sm font-bold bg-green-50 dark:bg-green-900/30 px-2 py-1 rounded-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> 12.5%
+                        </span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium uppercase tracking-wider">Total Earnings</p>
+<h3 class="text-slate-900 dark:text-white text-3xl font-bold mt-1">$2,450.00</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-4">
+<div class="p-2 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">school</span>
+</div>
+<span class="text-slate-400 text-xs font-medium">This month</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium uppercase tracking-wider">Sessions Completed</p>
+<h3 class="text-slate-900 dark:text-white text-3xl font-bold mt-1">12</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow">
+<div class="flex items-center justify-between mb-4">
+<div class="p-2 bg-amber-100 dark:bg-amber-900/30 rounded-lg text-amber-600 dark:text-amber-400">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div class="flex -space-x-2">
+<img alt="Student 1" class="h-6 w-6 rounded-full border-2 border-white dark:border-slate-900" data-alt="Student avatar portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpl44zOm4Fbd0SEweGr6n1mYRwPoepDxBnsVgEqP7rjge3F2jCb6YkZHHl2RoeB4GyvA6rPRW5duB0wI_kAZrwkO-rXBhIDxzXin2pbgqaLU5CLK2Y6GxphHR0SzJgewQrS-KQtqSu1VDiup7jH_nFTOmph_ZNwxdhiv45w11qNK0BxPKqX_0VySjxx6Qh_GZXzmj6OKMk56nxkIFosg93_BS0zOVgHPohRQc5YZcifToTykgJta-5T-j1ik4wwnC9fv-81zbLrdJQ"/>
+<img alt="Student 2" class="h-6 w-6 rounded-full border-2 border-white dark:border-slate-900" data-alt="Female student avatar portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdeHDL_UAoWZyYrVD5fojF4-B7bx4Ue-HvAPKd4Isd9iVRFxb_A-TRbl-_vWGKBfa6NLOxf8tbnkT0CF87Bf13LFyzNtDZdF0kaUnBArZ5diyyCqbwQvshxphViBCI3psQMwrH9e-BzYX-khjXRUXIlgTt0OU6b91ANquzOYPuMuMl_wRBL7hovr7hbdRWAdR8aTagjzZA0q-jcvzA1lLSomsgWFjNLOFX9YBD8GQrzAvIpYBFuDFyDqRnAYTVkvi6RLc2sFc1xaPi"/>
+</div>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium uppercase tracking-wider">Pending Payouts</p>
+<h3 class="text-slate-900 dark:text-white text-3xl font-bold mt-1">$150.00</h3>
+</div>
+</div>
+<!-- Action Banner -->
+<div class="bg-primary/5 dark:bg-primary/10 rounded-xl border border-primary/20 p-6 flex flex-col md:flex-row items-center justify-between gap-6 mb-10">
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex size-12 items-center justify-center bg-primary rounded-full text-white">
+<span class="material-symbols-outlined text-[28px]">account_balance_wallet</span>
+</div>
+<div class="text-center md:text-left">
+<p class="text-slate-900 dark:text-white text-lg font-bold">Available for Withdrawal: <span class="text-primary">$2,300.00</span></p>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Your balance is ready to be transferred to your linked bank account.</p>
+</div>
+</div>
+<div class="flex items-center gap-4 w-full md:w-auto">
+<button class="flex-1 md:flex-none bg-primary hover:bg-primary/90 text-white font-bold py-3 px-8 rounded-xl transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">account_balance</span>
+                        Withdraw to Bank
+                    </button>
+</div>
+</div>
+<!-- Transaction Table Section -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+<h2 class="text-xl font-bold text-slate-900 dark:text-white">Recent Transactions</h2>
+<div class="flex items-center gap-2 text-sm text-slate-500">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span>Secure encrypted payments via SkillSwap Pay</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">
+<th class="px-6 py-4">Transaction Details</th>
+<th class="px-6 py-4">Date</th>
+<th class="px-6 py-4">Type</th>
+<th class="px-6 py-4">Amount</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Transaction 1 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">history_edu</span>
+</div>
+<div>
+<p class="font-semibold text-slate-900 dark:text-white">Advanced React Hooks Session</p>
+<p class="text-xs text-slate-500">Student: David Miller</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Oct 24, 2023</td>
+<td class="px-6 py-4">
+<span class="text-xs font-semibold px-2 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full">Session</span>
+</td>
+<td class="px-6 py-4 font-bold text-slate-900 dark:text-white">+$120.00</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-green-600 dark:text-green-400 text-xs font-bold">
+<span class="size-2 bg-green-600 dark:bg-green-400 rounded-full"></span> Completed
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Transaction 2 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">architecture</span>
+</div>
+<div>
+<p class="font-semibold text-slate-900 dark:text-white">System Design Workshop</p>
+<p class="text-xs text-slate-500">Student: Sarah Chen</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Oct 23, 2023</td>
+<td class="px-6 py-4">
+<span class="text-xs font-semibold px-2 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full">Session</span>
+</td>
+<td class="px-6 py-4 font-bold text-slate-900 dark:text-white">+$150.00</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-amber-600 dark:text-amber-400 text-xs font-bold">
+<span class="size-2 bg-amber-600 dark:bg-amber-400 rounded-full"></span> Pending
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Transaction 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-10 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined">account_balance</span>
+</div>
+<div>
+<p class="font-semibold text-slate-900 dark:text-white">Bank Withdrawal</p>
+<p class="text-xs text-slate-500">Transfer to •••• 4242</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Oct 20, 2023</td>
+<td class="px-6 py-4">
+<span class="text-xs font-semibold px-2 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 rounded-full">Payout</span>
+</td>
+<td class="px-6 py-4 font-bold text-red-600 dark:text-red-400">-$850.00</td>
+<td class="px-6 py-4">
+<span class="flex items-center gap-1.5 text-green-600 dark:text-green-400 text-xs font-bold">
+<span class="size-2 bg-green-600 dark:bg-green-400 rounded-full"></span> Completed
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800 flex justify-center">
+<button class="text-primary font-semibold text-sm hover:underline">View all transactions</button>
+</div>
+</div>
+<!-- Motivational Section -->
+<div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-gradient-to-br from-primary to-blue-700 rounded-xl p-8 text-white relative overflow-hidden group">
+<div class="relative z-10">
+<h3 class="text-2xl font-bold mb-2">Reach Star Status</h3>
+<p class="text-blue-100 mb-6 max-w-sm">Complete 8 more sessions with a 4.8+ rating to earn the "Top Tutor" badge and increase your base rate by 15%.</p>
+<div class="w-full bg-white/20 rounded-full h-3 mb-2">
+<div class="bg-white rounded-full h-3 w-[65%]"></div>
+</div>
+<div class="flex justify-between text-sm font-medium">
+<span>12/20 Sessions</span>
+<span>60% towards goal</span>
+</div>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-white/10 text-[180px] group-hover:scale-110 transition-transform duration-500">stars</span>
+</div>
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-8 flex flex-col justify-between">
+<div>
+<h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Need help?</h3>
+<p class="text-slate-500 dark:text-slate-400">Have questions about your earnings or payment processing? Our support team is available 24/7 to assist you.</p>
+</div>
+<div class="flex items-center gap-4 mt-6">
+<button class="bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 px-6 py-2 rounded-lg font-bold hover:bg-slate-800 transition-colors">Contact Support</button>
+<a class="text-primary font-bold hover:underline" href="#">Visit Help Center</a>
+</div>
+</div>
+</div>
+</main>
+<footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-10 mt-12">
+<div class="max-w-7xl mx-auto px-6 lg:px-10 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined">swap_calls</span>
+<span class="text-sm font-medium">© 2023 SkillSwap Inc. All rights reserved.</span>
+</div>
+<div class="flex gap-8">
+<a class="text-sm text-slate-500 hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-sm text-slate-500 hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-sm text-slate-500 hover:text-primary transition-colors" href="#">Security</a>
+</div>
+</div>
+</footer>
+</div>
+</div>
+</body></html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tutor Application Status - SkillSwap</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .step-active .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen font-display text-slate-900 dark:text-slate-100">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex h-16 items-center justify-between">
+<!-- Logo -->
+<div class="flex items-center gap-2">
+<div class="bg-primary p-1.5 rounded-lg text-white">
+<span class="material-symbols-outlined block text-2xl">school</span>
+</div>
+<span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">SkillSwap</span>
+</div>
+<!-- Main Nav -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="#">Dashboard</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="#">My Classes</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="#">Explore</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary transition-colors" href="#">Messages</a>
+</nav>
+<!-- User Profile & Notifications -->
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-all relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2.5 w-2 h-2 bg-red-500 border-2 border-white dark:border-background-dark rounded-full"></span>
+</button>
+<div class="h-10 w-10 rounded-full bg-slate-200 overflow-hidden border-2 border-white dark:border-slate-800 shadow-sm">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="Professional user profile headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmydsRkx3rfdDDIxJ6UkRKAW2OD_McN-rSt4d0EIVNJ5V1hfQeYrsXFqKxyeyyXyDD21YvyNgvdrSLqABWoU9SXiFVNOcP5P9PoD_c25OzCIpGRqMOVMV4WTkdeSKigLJuGprba5yffhL5BWW7-LeuYq2mMEWqcocISlc-kVnWkDOqB0U85a6iHLJHqAogtHLY90HMTnVwM3fodjexj1TnIefbbaFpGVFVdjGSmSd5zd7aAenxilPgDMReO9LTncsr6MM8oZkCPm6K"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+<!-- Breadcrumbs & Header -->
+<div class="mb-8">
+<nav class="flex items-center gap-2 text-sm text-slate-500 mb-4">
+<a class="hover:text-primary" href="#">Tutor Application</a>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-slate-900 dark:text-slate-200 font-medium">Status</span>
+</nav>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h1 class="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Application Status</h1>
+<p class="text-slate-600 dark:text-slate-400 mt-2">You're making great progress! Complete your assessment to join our community.</p>
+</div>
+<div class="inline-flex items-center px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-semibold">
+<span class="relative flex h-3 w-3 mr-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
+</span>
+                    Action Required: Skill Assessment
+                </div>
+</div>
+</div>
+<!-- Application Stepper -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-8 mb-10 shadow-sm">
+<div class="relative flex justify-between items-start">
+<!-- Stepper Line -->
+<div class="absolute top-6 left-0 w-full h-0.5 bg-slate-100 dark:bg-slate-800 -z-0">
+<div class="h-full bg-primary w-1/3 transition-all"></div>
+</div>
+<!-- Step 1 -->
+<div class="relative z-10 flex flex-col items-center text-center w-1/4">
+<div class="w-12 h-12 rounded-full bg-green-500 text-white flex items-center justify-center mb-4 shadow-lg shadow-green-200 dark:shadow-none">
+<span class="material-symbols-outlined">check</span>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-white">Profile Submission</span>
+<span class="text-xs text-green-600 font-medium">Completed</span>
+</div>
+<!-- Step 2 -->
+<div class="relative z-10 flex flex-col items-center text-center w-1/4">
+<div class="w-12 h-12 rounded-full bg-primary text-white flex items-center justify-center mb-4 shadow-lg shadow-primary/30 step-active">
+<span class="material-symbols-outlined">edit_note</span>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-white">Skill Assessment</span>
+<span class="text-xs text-primary font-medium">In Progress</span>
+</div>
+<!-- Step 3 -->
+<div class="relative z-10 flex flex-col items-center text-center w-1/4">
+<div class="w-12 h-12 rounded-full bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 text-slate-400 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined">video_chat</span>
+</div>
+<span class="text-sm font-medium text-slate-500 dark:text-slate-400">Interview</span>
+<span class="text-xs text-slate-400">Pending</span>
+</div>
+<!-- Step 4 -->
+<div class="relative z-10 flex flex-col items-center text-center w-1/4">
+<div class="w-12 h-12 rounded-full bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 text-slate-400 flex items-center justify-center mb-4">
+<span class="material-symbols-outlined">verified_user</span>
+</div>
+<span class="text-sm font-medium text-slate-500 dark:text-slate-400">Verification</span>
+<span class="text-xs text-slate-400">Pending</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Main Content Area -->
+<div class="lg:col-span-2 space-y-6">
+<!-- Assessment Active Card -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border-l-4 border-primary shadow-sm overflow-hidden border-y border-r border-slate-200 dark:border-slate-800">
+<div class="p-8">
+<div class="flex items-start justify-between mb-6">
+<div>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">Step 2: Skill Assessment</h2>
+<p class="text-slate-600 dark:text-slate-400 max-w-xl">
+                                    This exam verifies your expertise in <strong>UI/UX Design</strong>. It helps us ensure high quality tutoring for our students. Please ensure you have a stable internet connection and 45 minutes of uninterrupted time.
+                                </p>
+</div>
+<div class="bg-primary/5 p-3 rounded-xl">
+<span class="material-symbols-outlined text-primary text-4xl">quiz</span>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+<div class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm mb-1">
+<span class="material-symbols-outlined text-lg">schedule</span>
+                                    Duration
+                                </div>
+<div class="text-lg font-bold text-slate-900 dark:text-white">45 Minutes</div>
+</div>
+<div class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm mb-1">
+<span class="material-symbols-outlined text-lg">list_alt</span>
+                                    Questions
+                                30 Multiple Choice
+                                </div>
+<div class="text-lg font-bold text-slate-900 dark:text-white">30 Questions</div>
+</div>
+<div class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg border border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm mb-1">
+<span class="material-symbols-outlined text-lg">grade</span>
+                                    Pass Mark
+                                </div>
+<div class="text-lg font-bold text-slate-900 dark:text-white">80% or Higher</div>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center gap-6">
+<button class="w-full sm:w-auto px-8 py-3.5 bg-primary hover:bg-primary/90 text-white font-bold rounded-lg transition-all shadow-lg shadow-primary/20 flex items-center justify-center gap-2">
+                                Start Assessment
+                                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<a class="text-primary font-semibold hover:underline flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-lg">description</span>
+                                Preparation Guide
+                            </a>
+</div>
+</div>
+<div class="px-8 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex items-center gap-2">
+<span class="material-symbols-outlined text-amber-500 text-sm">info</span>
+<p class="text-xs text-slate-500 dark:text-slate-400">You can take this assessment twice. This is your 1st attempt.</p>
+</div>
+</div>
+<!-- Progress Motivation -->
+<div class="bg-primary/5 rounded-xl p-6 border border-primary/10 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-white dark:bg-slate-900 flex items-center justify-center text-primary shadow-sm shrink-0">
+<span class="material-symbols-outlined">emoji_events</span>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white">Join 5,000+ Expert Tutors</h4>
+<p class="text-sm text-slate-600 dark:text-slate-400">Tutors who complete the assessment within 48 hours are 3x more likely to get their first booking in the first week.</p>
+</div>
+</div>
+</div>
+<!-- Sidebar -->
+<div class="space-y-6">
+<!-- What to expect -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+<h3 class="font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">next_plan</span>
+                        What to expect next
+                    </h3>
+<ul class="space-y-4">
+<li class="flex gap-3">
+<div class="mt-1 w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
+<span class="text-[10px] font-bold text-slate-500">3</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">Interview Round</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">A 15-minute video call with our team to discuss your teaching methodology.</p>
+</div>
+</li>
+<li class="flex gap-3">
+<div class="mt-1 w-5 h-5 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0">
+<span class="text-[10px] font-bold text-slate-500">4</span>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900 dark:text-white">Final Verification</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Identity and document verification to ensure a safe learning environment.</p>
+</div>
+</li>
+</ul>
+</div>
+<!-- Need Help -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+<h3 class="font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">support_agent</span>
+                        Need Help?
+                    </h3>
+<p class="text-sm text-slate-600 dark:text-slate-400 mb-4">Have questions about the application process or the skill assessment?</p>
+<a class="inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3 transition-all" href="#">
+                        Contact Support
+                        <span class="material-symbols-outlined text-sm">open_in_new</span>
+</a>
+</div>
+<!-- Map/Location placeholder if needed -->
+<div class="rounded-xl overflow-hidden h-32 bg-slate-200 relative group">
+<div class="absolute inset-0 bg-slate-300 bg-cover bg-center transition-transform group-hover:scale-110" data-alt="Simplified abstract map pattern" data-location="Global Support Network" style="background-image: url('https://placeholder.pics/svg/300')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-4">
+<span class="text-white text-xs font-medium">Serving 140+ Countries</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-background-dark mt-20">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2">
+<div class="bg-slate-200 dark:bg-slate-800 p-1 rounded text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined block text-xl">school</span>
+</div>
+<span class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">SkillSwap</span>
+</div>
+<p class="text-sm text-slate-500 dark:text-slate-400">
+                    © 2024 SkillSwap Inc. All rights reserved.
+                </p>
+<div class="flex items-center gap-6">
+<a class="text-sm text-slate-500 hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-sm text-slate-500 hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-sm text-slate-500 hover:text-primary transition-colors" href="#">Help Center</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

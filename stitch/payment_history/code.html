@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SkillSwap - Learner Payment History</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display transition-colors duration-200">
+<div class="flex min-h-screen">
+<!-- Sidebar -->
+<aside class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hidden lg:flex flex-col">
+<div class="p-6">
+<div class="flex items-center gap-2 text-primary font-bold text-2xl tracking-tight">
+<span class="material-icons text-3xl">swap_calls</span>
+<span>SkillSwap</span>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-icons">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-icons">school</span>
+<span class="font-medium">My Classes</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-icons">message</span>
+<span class="font-medium">Messages</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-primary/10 text-primary transition-colors" href="#">
+<span class="material-icons">receipt_long</span>
+<span class="font-medium">Payment History</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-icons">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 mt-auto border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 px-2 py-2">
+<img alt="User Profile" class="w-10 h-10 rounded-full object-cover" data-alt="Professional profile headshot of a woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwmCH8SBJc5J3JXrwl_w7FdrBl4uKmZbIjYL6j9dqfDSBIbnH4uKB3lCmNfCCZoplJcXMUl7kBJyG28_5pw_pKSM8JUTrlZrSYzD7KA5l5ODfqZOJ8ov7F81kNfl9QfJ1xe-GiZ2yw1jand5YwS1AFFCvoHmJt0JoBX6UO8mJetQuVwwXqKIj9kMEmHb6W5W-_S86zPhHcYtURy2WgUbTCUuIDGsXmkS6LRkknfjlV6NiJ9irTpO5Pz84x0FMQ2M7JfK0OetDUqLXg"/>
+<div class="flex flex-col">
+<span class="text-sm font-semibold">Alex Rivera</span>
+<span class="text-xs text-slate-500">Learner Pro</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto">
+<header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md sticky top-0 z-10 px-6 flex items-center justify-between">
+<h1 class="text-xl font-bold">Payment History</h1>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 relative">
+<span class="material-icons text-slate-600 dark:text-slate-400">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+<button class="bg-primary text-white px-4 py-2 rounded-lg font-medium text-sm flex items-center gap-2">
+<span class="material-icons text-sm">add_card</span>
+                        Add Payment Method
+                    </button>
+</div>
+</header>
+<div class="p-6 lg:p-10 max-w-7xl mx-auto space-y-8">
+<!-- Overview Stats -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center">
+<span class="material-icons">account_balance_wallet</span>
+</div>
+<div>
+<p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Total Spent</p>
+<p class="text-2xl font-bold">$1,240.50</p>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-lg flex items-center justify-center">
+<span class="material-icons">pending_actions</span>
+</div>
+<div>
+<p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Pending Payments</p>
+<p class="text-2xl font-bold">$45.00</p>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center">
+<span class="material-icons">savings</span>
+</div>
+<div>
+<p class="text-sm text-slate-500 dark:text-slate-400 font-medium">Credits Available</p>
+<p class="text-2xl font-bold">$25.00</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Search & Filters -->
+<div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+<div class="relative w-full md:w-96">
+<span class="material-icons absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all" placeholder="Search by tutor or session name..." type="text"/>
+</div>
+<div class="flex items-center gap-2 w-full md:w-auto">
+<button class="flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium transition-colors">
+<span class="material-icons text-sm">calendar_today</span>
+<span>Last 30 Days</span>
+<span class="material-icons text-sm">expand_more</span>
+</button>
+<button class="flex-1 md:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium transition-colors">
+<span class="material-icons text-sm">filter_list</span>
+<span>Filter</span>
+</button>
+</div>
+</div>
+<!-- Transaction Table -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Date</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Tutor / Session</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Amount</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider text-right">Receipt</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600 dark:text-slate-400">Oct 24, 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Sarah J." class="w-8 h-8 rounded-full object-cover" data-alt="Tutor Sarah Johnson profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDT53LzYyoz6UEF2ptx-sjJLe-ED_3UVoijWSgE_Aeuu-ZH2iRM_fdesKKKrAvdLU22kByD-Dz8tM6zNlSKTkf0J2-5Xz0TezSzx1N7nRSmVOj9iaugnExNAIaK5IIpqv_jhrovEEMCDKt6vslcTejVHbpEv0b2KIUqkICxHCKM5FM6TS3kc49XqWJnWoVwffogWeAwqiSrNQBVrxQbGyEkpNbEqBVUYnhtKedcvCDQ0RGcCGJtENC2GjnO8ITx29xpsOwEmFzj8Vhz"/>
+<div>
+<p class="text-sm font-semibold">Sarah Johnson</p>
+<p class="text-xs text-slate-500">Advanced React Workshop</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="text-sm font-bold text-slate-900 dark:text-white">$85.00</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-2"></span>
+                                            Paid
+                                        </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="text-primary hover:text-primary/80 transition-colors">
+<span class="material-icons">file_download</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600 dark:text-slate-400">Oct 20, 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Marcus Chen" class="w-8 h-8 rounded-full object-cover" data-alt="Tutor Marcus Chen profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhTHfVp4_80hnKzOsj0dfhjHNl5BY0H0pITEL5lgE4LnnEc0UXyBeuAh0mh1D28Vxntmev3_eB98HfkBLlDtOaPUkePDzErvQYv30zOZIP6PpbcIy1dYyB7oUAfMSghApjne_pHFu5iAR8pUF_PaK4suEmbGJnlstLkE2_c7O8pjOMnEIsO-tysZHQOS8jXX2YbyXFGNrNdbabMeUxgOnwhyJNgAm2EfEfamav_4I80_d_YIKFilnw51De01yecttNyhqCto_9Wrms"/>
+<div>
+<p class="text-sm font-semibold">Marcus Chen</p>
+<p class="text-xs text-slate-500">UI/UX Design Mentorship</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="text-sm font-bold text-slate-900 dark:text-white">$120.00</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-2"></span>
+                                            Paid
+                                        </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="text-primary hover:text-primary/80 transition-colors">
+<span class="material-icons">file_download</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600 dark:text-slate-400">Oct 15, 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="David Miller" class="w-8 h-8 rounded-full object-cover" data-alt="Tutor David Miller profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEMkSpCNv04fF6-CVPwrMUCnq5svfHnIZbeIyndWO5ZZ3oL1FU0iPCZ3-DsClTIQE2DyU1wpFBJ9rRpyZVMUtrLnhCb_rWaQl-Tq4iUw-AqKPym7aPQTE9uyaIoton4_dwcGtTkDK3kUGzR-5oOLXSipzleMr2WeRy5iTAkb5Qc0UWli3QjN3aqEiRvYOgcUqM29KZtNoiTKyFtzlgrpime6l4iQe4R2p9cIXJkBJiXnT7opdUJ8JmUm61C7Q794CfyGdXcAHzOjWX"/>
+<div>
+<p class="text-sm font-semibold">David Miller</p>
+<p class="text-xs text-slate-500">Python Basics - Unit 4</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="text-sm font-bold text-slate-900 dark:text-white">$45.00</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400">
+<span class="w-1.5 h-1.5 rounded-full bg-red-500 mr-2"></span>
+                                            Refunded
+                                        </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="text-slate-300 dark:text-slate-700 cursor-not-allowed">
+<span class="material-icons">file_download</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600 dark:text-slate-400">Oct 12, 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Leo Smith" class="w-8 h-8 rounded-full object-cover" data-alt="Tutor Leo Smith profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXrVLsO59efVAhiA4OeyYuRDgyQcEtvtNmJH1lpBJLWwV-FxMNL8Ivf4nLHXfeDV8VB4JvV5lEuPVvJQ7zdw1aXFQe5YIdBXr1iUsw2OzT9mvYpWvNZcqZxqR5OA_Gti7iWyQ70u6CxY65VKRu9SOBQ9_Cg4YSP_bS40nZ6135KNkbA6cs301iZwov_CC5nc9uh-0gZGMiglULgwuZWk-YZSNqAcI9-OE9GXOdVL3E8rqhCOjoe3iUCNnOlSZt4hKaEr_VMEdxD7hg"/>
+<div>
+<p class="text-sm font-semibold">Leo Smith</p>
+<p class="text-xs text-slate-500">Graphic Design Fundamentals</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="text-sm font-bold text-slate-900 dark:text-white">$60.00</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500 mr-2"></span>
+                                            Processing
+                                        </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="text-primary hover:text-primary/80 transition-colors">
+<span class="material-icons">file_download</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors border-none">
+<td class="px-6 py-4 whitespace-nowrap text-sm text-slate-600 dark:text-slate-400">Oct 05, 2023</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Elena Rodriguez" class="w-8 h-8 rounded-full object-cover" data-alt="Tutor Elena Rodriguez profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDAygZprvTG4emw3sEp2WInqWJS_4B0VFTbnRYz2PcYEE69BfAO2fEeGNS5_C73gg8wV2RkuKAHGe-YpUAxp0lTzM9PRuQlUxDdFGXtR6DlquMqkQOVZT0WQ_Y5U9efUQrz962hhpF5PdPaqZkwmNZ6pR36HkTzyeG74lS8kQUveTcvEOT2vi3ApRdU4USL6YvALskq4EKx4YXqgV0slVQFLxTPxqyFKujsYzJFEkTIhuxA0SwnCWdfZWEq933s2D1vcWewanqfEX8m"/>
+<div>
+<p class="text-sm font-semibold">Elena Rodriguez</p>
+<p class="text-xs text-slate-500">Digital Marketing Masterclass</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="text-sm font-bold text-slate-900 dark:text-white">$95.00</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-2"></span>
+                                            Paid
+                                        </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<button class="text-primary hover:text-primary/80 transition-colors">
+<span class="material-icons">file_download</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/30 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<span class="text-sm text-slate-500 dark:text-slate-400">Showing 1 to 5 of 24 transactions</span>
+<div class="flex items-center gap-2">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-400 hover:text-slate-600 transition-colors disabled:opacity-50" disabled="">
+<span class="material-icons text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-white font-medium text-sm">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium text-sm transition-colors">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 font-medium text-sm transition-colors">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-400 hover:text-slate-600 transition-colors">
+<span class="material-icons text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Billing Support Alert -->
+<div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800/50 p-6 rounded-xl flex items-start gap-4">
+<span class="material-icons text-primary">info</span>
+<div>
+<h4 class="font-semibold text-blue-900 dark:text-blue-300">Billing Discrepancies?</h4>
+<p class="text-sm text-blue-700 dark:text-blue-400 mt-1">If you notice any errors in your payment history or need a bulk export of your receipts for tax purposes, please contact our support team at <a class="font-bold underline" href="mailto:billing@skillswap.com">billing@skillswap.com</a></p>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

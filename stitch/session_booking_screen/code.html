@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SkillSwap - Book a Session</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0e121b] antialiased">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<!-- Header -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-primary/10 bg-white dark:bg-background-dark px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-4 text-primary">
+<div class="size-8">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-[#0e121b] dark:text-white text-xl font-bold leading-tight tracking-tight font-display">SkillSwap</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="hidden md:flex items-center gap-9">
+<a class="text-[#0e121b] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">Find Tutors</a>
+<a class="text-[#0e121b] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">My Bookings</a>
+<a class="text-[#0e121b] dark:text-gray-300 text-sm font-medium hover:text-primary transition-colors" href="#">Messages</a>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/20" data-alt="User profile avatar circle" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDCOFMs1zVRseZyXc6192zcQS-TONljKwY-6-VEUUdKjmVMkgQ5dO3uoBd1GwO7wuXbtQdevUD7UyDO-zk1VBjaRmsm_VYDtqGCqIebR8zXDvm8CiNvCCu5AGJWCMTctxRg0xf_XxAEx7Pwe4m7bvklTmQJKSnN11z5JjCQHYMtYLX74ClVcN2YL0O4W2jRUKzwzilCcVEMblZ_FuRUhhxdOGEwEpPJ82c5ohPYvHDB39mTDjX5ZNfHLGv5M66LIOqzSCC_CsvUIAqx");'></div>
+</div>
+</header>
+<main class="flex flex-1 justify-center py-10 px-4 md:px-10 lg:px-40">
+<div class="layout-content-container flex flex-col max-w-[1000px] flex-1 gap-8">
+<!-- Stepper Progress -->
+<div class="bg-white dark:bg-background-dark p-6 rounded-xl shadow-sm border border-primary/10">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<span class="flex items-center justify-center size-8 rounded-full bg-primary text-white text-sm font-bold">2</span>
+<div>
+<h3 class="text-[#0e121b] dark:text-white font-bold text-lg">Schedule your session</h3>
+<p class="text-gray-500 text-sm">Step 2 of 4: Select Date &amp; Time</p>
+</div>
+</div>
+</div>
+<div class="w-full bg-primary/10 h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full transition-all duration-500" style="width: 50%;"></div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Main Booking Flow (Left 2/3) -->
+<div class="lg:col-span-2 flex flex-col gap-6">
+<!-- Step 2: Date Picker (Mockup) -->
+<section class="bg-white dark:bg-background-dark p-6 rounded-xl shadow-sm border border-primary/10">
+<div class="flex items-center justify-between mb-6">
+<h4 class="text-lg font-bold dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">calendar_month</span>
+                                    Select a Date
+                                </h4>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-primary/5 rounded-lg border border-gray-200 dark:border-gray-700">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="p-2 hover:bg-primary/5 rounded-lg border border-gray-200 dark:border-gray-700">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-7 gap-2 text-center mb-4">
+<div class="text-xs font-bold text-gray-400 uppercase">Sun</div>
+<div class="text-xs font-bold text-gray-400 uppercase">Mon</div>
+<div class="text-xs font-bold text-gray-400 uppercase">Tue</div>
+<div class="text-xs font-bold text-gray-400 uppercase">Wed</div>
+<div class="text-xs font-bold text-gray-400 uppercase">Thu</div>
+<div class="text-xs font-bold text-gray-400 uppercase">Fri</div>
+<div class="text-xs font-bold text-gray-400 uppercase">Sat</div>
+</div>
+<div class="grid grid-cols-7 gap-2">
+<!-- Calendar days mockup -->
+<div class="aspect-square flex items-center justify-center text-gray-300 cursor-not-allowed">28</div>
+<div class="aspect-square flex items-center justify-center text-gray-300 cursor-not-allowed">29</div>
+<div class="aspect-square flex items-center justify-center text-gray-300 cursor-not-allowed">30</div>
+<div class="aspect-square flex items-center justify-center font-medium rounded-lg hover:bg-primary/5 cursor-pointer">1</div>
+<div class="aspect-square flex items-center justify-center font-medium rounded-lg hover:bg-primary/5 cursor-pointer">2</div>
+<div class="aspect-square flex items-center justify-center font-medium rounded-lg hover:bg-primary/5 cursor-pointer">3</div>
+<div class="aspect-square flex items-center justify-center font-medium rounded-lg hover:bg-primary/5 cursor-pointer">4</div>
+<div class="aspect-square flex items-center justify-center font-medium rounded-lg hover:bg-primary/5 cursor-pointer">5</div>
+<div class="aspect-square flex items-center justify-center font-medium rounded-lg hover:bg-primary/5 cursor-pointer">6</div>
+<div class="aspect-square flex items-center justify-center font-medium rounded-lg hover:bg-primary/5 cursor-pointer">7</div>
+<div class="aspect-square flex items-center justify-center font-medium bg-primary text-white rounded-lg shadow-md shadow-primary/30">8</div>
+<div class="aspect-square flex items-center justify-center font-medium rounded-lg hover:bg-primary/5 cursor-pointer">9</div>
+<div class="aspect-square flex items-center justify-center font-medium rounded-lg hover:bg-primary/5 cursor-pointer">10</div>
+<div class="aspect-square flex items-center justify-center font-medium rounded-lg hover:bg-primary/5 cursor-pointer">11</div>
+</div>
+</section>
+<!-- Step 3: Time Selection -->
+<section class="bg-white dark:bg-background-dark p-6 rounded-xl shadow-sm border border-primary/10">
+<h4 class="text-lg font-bold dark:text-white flex items-center gap-2 mb-6">
+<span class="material-symbols-outlined text-primary">schedule</span>
+                                Available Time Slots
+                            </h4>
+<div class="space-y-6">
+<div>
+<p class="text-sm font-semibold text-gray-500 mb-3 uppercase tracking-wider">Morning</p>
+<div class="grid grid-cols-3 sm:grid-cols-4 gap-3">
+<button class="py-2 px-3 text-sm font-medium border border-gray-200 dark:border-gray-700 rounded-lg hover:border-primary hover:text-primary transition-all">09:00 AM</button>
+<button class="py-2 px-3 text-sm font-medium border border-gray-200 dark:border-gray-700 rounded-lg hover:border-primary hover:text-primary transition-all">10:30 AM</button>
+<button class="py-2 px-3 text-sm font-medium bg-primary text-white rounded-lg border border-primary">11:00 AM</button>
+<button class="py-2 px-3 text-sm font-medium border border-gray-200 dark:border-gray-700 rounded-lg opacity-40 cursor-not-allowed line-through">11:30 AM</button>
+</div>
+</div>
+<div>
+<p class="text-sm font-semibold text-gray-500 mb-3 uppercase tracking-wider">Afternoon</p>
+<div class="grid grid-cols-3 sm:grid-cols-4 gap-3">
+<button class="py-2 px-3 text-sm font-medium border border-gray-200 dark:border-gray-700 rounded-lg hover:border-primary hover:text-primary transition-all">01:00 PM</button>
+<button class="py-2 px-3 text-sm font-medium border border-gray-200 dark:border-gray-700 rounded-lg hover:border-primary hover:text-primary transition-all">02:30 PM</button>
+<button class="py-2 px-3 text-sm font-medium border border-gray-200 dark:border-gray-700 rounded-lg hover:border-primary hover:text-primary transition-all">04:00 PM</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Actions -->
+<div class="flex items-center justify-between pt-4">
+<button class="px-6 py-3 text-sm font-bold text-gray-600 dark:text-gray-400 hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined">arrow_back</span>
+                                Back
+                            </button>
+<button class="px-10 py-3 bg-primary text-white rounded-lg font-bold shadow-lg shadow-primary/25 hover:bg-primary/90 transition-all transform hover:-translate-y-0.5 active:translate-y-0">
+                                Continue to Summary
+                            </button>
+</div>
+</div>
+<!-- Sidebar: Tutor Profile & Summary (Right 1/3) -->
+<aside class="flex flex-col gap-6">
+<!-- Mini Profile Card -->
+<div class="bg-white dark:bg-background-dark p-6 rounded-xl shadow-sm border border-primary/10">
+<div class="flex flex-col items-center text-center">
+<div class="relative mb-4">
+<div class="size-24 rounded-full border-4 border-primary/10 overflow-hidden">
+<img alt="Tutor avatar" class="w-full h-full object-cover" data-alt="Professional smiling woman tutor portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG7EA_Goy8yamEws5w6ntvS3pLUz4-eQRb_9WvpWN4SyMnMeHlPzRIfClnj9GJzM6tYsEfHiZNAK_Q9Zdfex6eA6Rkcj721MB67dDJWv4i0dEly2bqdySQ8vQtGnwO2LOrks66IgbjLBHb7SNVYO9dDNWe7fxsGKNRefj2ZhCVUluFkYh7gj1TluSyHfGDfQqBdUj8YLKmmXPMoKSl52JWdeStl6U5bkcZS1xd4bp0YGalrI6fQwwO556DzFCBNgnomdsFEfJC0Gj6"/>
+</div>
+<div class="absolute bottom-0 right-0 bg-green-500 size-5 rounded-full border-4 border-white dark:border-background-dark"></div>
+</div>
+<h3 class="text-xl font-bold dark:text-white">Dr. Sarah Jenkins</h3>
+<p class="text-primary text-sm font-medium mb-2">Expert UI/UX Designer</p>
+<div class="flex items-center gap-1 text-yellow-500 mb-4">
+<span class="material-symbols-outlined !text-lg">star</span>
+<span class="text-sm font-bold text-[#0e121b] dark:text-white">4.9</span>
+<span class="text-xs text-gray-500 font-normal">(120 reviews)</span>
+</div>
+<div class="w-full border-t border-gray-100 dark:border-gray-800 my-4"></div>
+<div class="w-full space-y-3">
+<div class="flex items-center justify-between text-sm">
+<span class="text-gray-500">Session Type</span>
+<span class="font-bold dark:text-white">Full Session</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<span class="text-gray-500">Duration</span>
+<span class="font-bold dark:text-white">60 Minutes</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<span class="text-gray-500">Price</span>
+<span class="font-bold text-primary">$40.00</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Trusted Badge Card -->
+<div class="bg-primary/5 p-4 rounded-xl border border-primary/20 flex gap-4 items-start">
+<div class="bg-primary/20 p-2 rounded-lg">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+</div>
+<div>
+<h5 class="text-sm font-bold text-primary">SkillSwap Guarantee</h5>
+<p class="text-xs text-primary/80 leading-relaxed mt-1">Full refund if you're not satisfied with your session. Book with confidence.</p>
+</div>
+</div>
+<!-- Booking Preview Summary -->
+<div class="bg-white dark:bg-background-dark p-6 rounded-xl shadow-sm border border-primary/10">
+<h4 class="text-sm font-bold uppercase tracking-widest text-gray-400 mb-4">Booking Preview</h4>
+<div class="space-y-4">
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-gray-400">calendar_today</span>
+<div class="text-sm">
+<p class="font-bold dark:text-white">Tuesday, Dec 8, 2024</p>
+<p class="text-gray-500">Selected Date</p>
+</div>
+</div>
+<div class="flex gap-3">
+<span class="material-symbols-outlined text-gray-400">schedule</span>
+<div class="text-sm">
+<p class="font-bold dark:text-white">11:00 AM - 12:00 PM</p>
+<p class="text-gray-500">Time (GMT+2)</p>
+</div>
+</div>
+<div class="bg-primary/10 p-3 rounded-lg mt-4 flex items-center justify-between">
+<span class="text-sm font-bold text-primary">Total to Pay</span>
+<span class="text-lg font-black text-primary">$40.00</span>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<!-- Session Types (Step 1 Reference) - Floating mini options for quick change -->
+<div class="flex flex-col gap-4 mt-8 opacity-60">
+<p class="text-sm font-medium text-gray-500">Need to change session type?</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex items-center justify-between p-4 bg-white dark:bg-background-dark border border-gray-200 dark:border-gray-800 rounded-lg cursor-pointer hover:border-primary transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-gray-400">chat</span>
+<div>
+<p class="font-bold text-sm dark:text-white">Free Demo</p>
+<p class="text-xs text-gray-500">15 mins • Introduction</p>
+</div>
+</div>
+<span class="text-xs font-bold text-gray-400 uppercase">Switch</span>
+</div>
+<div class="flex items-center justify-between p-4 bg-primary/5 border-2 border-primary rounded-lg cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">payments</span>
+<div>
+<p class="font-bold text-sm text-primary">Paid Session</p>
+<p class="text-xs text-primary/70">60 mins • Learning</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary">check_circle</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="border-t border-primary/10 bg-white dark:bg-background-dark py-8 px-10">
+<div class="max-w-[1000px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-2 text-gray-400">
+<span class="material-symbols-outlined text-sm">copyright</span>
+<span class="text-xs font-medium">2024 SkillSwap Inc. All rights reserved.</span>
+</div>
+<div class="flex gap-6">
+<a class="text-xs font-medium text-gray-500 hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-xs font-medium text-gray-500 hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-xs font-medium text-gray-500 hover:text-primary transition-colors" href="#">Help Center</a>
+</div>
+</div>
+</footer>
+</div>
+</div>
+</body></html>

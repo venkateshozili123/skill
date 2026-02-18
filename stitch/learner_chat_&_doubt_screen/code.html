@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SkillSwap - Learner Chat &amp; Doubt Screen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar: Active Chats/Tutors -->
+<aside class="w-80 flex-shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
+<div class="bg-primary text-white p-1.5 rounded-lg">
+<span class="material-symbols-outlined block text-2xl">school</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight">SkillSwap</h2>
+</div>
+<div class="p-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-primary text-sm" placeholder="Search tutors or subjects..." type="text"/>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto custom-scrollbar px-2 space-y-1">
+<div class="px-3 pt-4 pb-2 text-xs font-semibold text-slate-400 uppercase tracking-wider">Active Mentors</div>
+<!-- Active Tutor Item -->
+<button class="w-full flex items-center gap-3 p-3 rounded-lg bg-primary/10 border border-primary/20 text-left transition-colors">
+<div class="relative">
+<img alt="" class="size-10 rounded-full object-cover" data-alt="Professional female mentor portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9NMI-wSBw7zuO4EU0vSClJ46AriUjnW2uHRBSf6lRWF56J7EpnNxR_PTmuL_pEWvOEG7BpxrXTE9zKNyiQrvtNC0WyUzXSZg4qcwUEOfNYFhsQWQ9hnVxCbVMxVyL0DnZoXKKdQkbrIQ61tQq47YOamuItYHsxzVrJ9PHLLsAJc0LDMjKGTt61ywPyGbx7CJB5Le0uxBg3JcEKdJwyCefjeVCNMZXwkk6AbgBR2r4KbQ31GyuMhNzNNNqUgX24UqICCnABhTd7LhF"/>
+<span class="absolute bottom-0 right-0 size-3 bg-green-500 border-2 border-white dark:border-slate-900 rounded-full"></span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-semibold text-sm truncate">Sarah Williams</p>
+<p class="text-xs text-primary font-medium">Javascript Expert</p>
+</div>
+</button>
+<!-- Inactive Tutor Item -->
+<button class="w-full flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-left transition-colors">
+<div class="relative">
+<img alt="" class="size-10 rounded-full object-cover" data-alt="Friendly male tutor portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWZoX62DDichY9YIVD-v6-dj4YFMyi0ecDPXZmsesLqaqFjr9Oi97Y3aHDXsDxKCW8VPs-pSa2Dnord9G0gctRiUizSQIquu7JzZ2Xs_GYFWbd_3jUS8uDQ1ZCyOzHkAYyVrf_EBjNE9ow3CrEwIqv5nASgcT3fF2qSbaE_HH44Lp-s1NrO3_oQxo_FulRPzgTa5RSfX2XXEIDiSBj6Q8tgfDvPHBFsl0ODs0bcuDMjafMLGcQK76_Wpvnr3wBdPUJ8WQESIJMuHX-"/>
+<span class="absolute bottom-0 right-0 size-3 bg-slate-300 border-2 border-white dark:border-slate-900 rounded-full"></span>
+</div>
+<div class="flex-1 min-w-0 text-slate-500">
+<p class="font-semibold text-sm truncate">Marcus Chen</p>
+<p class="text-xs">Graphic Design</p>
+</div>
+</button>
+<!-- Tutor Item -->
+<button class="w-full flex items-center gap-3 p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 text-left transition-colors">
+<div class="relative">
+<img alt="" class="size-10 rounded-full object-cover" data-alt="Female tutor with glasses" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZCuKa87wcg5uQxGHvtvUcURvoZVK5tYM0iJxo-sPBfwrx4fK8qZ4xPMUuO6CSDVn2xE7rewTsYRJnao9FNn0CoeP94bwfjqjUpMdOqiN9EgTQSB-R7H_gQ83ZL0jpAQUOEBGgh9yRf4mzdCxT7M9qX1skhEEynZh_8ChsBodfKrsXxDCQGm42PA7Wbj28UHCcroQVLoyJSWXQ_g9Jnyr89tZu52-wWngjjRet3i73KrfA-N1jmgc6_sqSE4DT-cBLGE6VGog0sY-S"/>
+<span class="absolute bottom-0 right-0 size-3 bg-green-500 border-2 border-white dark:border-slate-900 rounded-full"></span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-semibold text-sm truncate">Dr. Elena Rodriguez</p>
+<p class="text-xs text-slate-500">Data Science</p>
+</div>
+</button>
+</nav>
+<div class="p-4 mt-auto border-t border-slate-200 dark:border-slate-800">
+<button class="w-full flex items-center justify-center gap-2 py-2.5 bg-primary text-white font-bold rounded-lg hover:bg-blue-700 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-lg">add</span>
+                    New Tutoring Session
+                </button>
+</div>
+</aside>
+<!-- Main Content: Chat Interface -->
+<main class="flex-1 flex flex-col bg-white dark:bg-slate-950 relative">
+<!-- Chat Header -->
+<header class="h-16 flex items-center justify-between px-6 border-b border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-4">
+<div>
+<h3 class="font-bold text-lg leading-none">Sarah Williams</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="size-2 bg-green-500 rounded-full"></span>
+<span class="text-xs text-slate-500 font-medium">Online now • JS Async &amp; React Patterns</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-xl text-slate-500">filter_list</span>
+<span class="text-sm font-medium">Doubts Only</span>
+</button>
+<button class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined">video_call</span>
+</button>
+<button class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Chat History -->
+<div class="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar">
+<div class="flex justify-center">
+<span class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-[10px] font-bold uppercase tracking-widest text-slate-500 rounded-full">Today</span>
+</div>
+<!-- Tutor Message -->
+<div class="flex gap-4 max-w-3xl">
+<img alt="" class="size-8 rounded-full object-cover self-end" data-alt="Sarah mentor avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZAKWfUSrPLN2fj20txqx3kbEP98yJ0jlmvZUVilYLH4BDrSKaROU0vdxXQgQn-I83JWCGMfpToTQMl887ktMJJCMqkmm9Y3eqCGCfj5iwqpx5eHLRCEQQ4w3tZeev7c578tPMq74s_NBxaKY6C2jwMBE83tun04VvGCoJ3S5wkkX8wgogz725U9alKFfdeD-XNNhbG4MBhQA714sOMTdvskhwfPLP38deIvb_lxb_Op0xdrdntiefvJLL3Hb-YY8rETNrlQzYEMn-"/>
+<div class="flex flex-col gap-1 items-start">
+<div class="bg-slate-100 dark:bg-slate-800 p-4 rounded-xl rounded-bl-none text-sm leading-relaxed">
+                            Hello! How is your progress with the asynchronous patterns we discussed yesterday? Ready to dive into Promises?
+                        </div>
+<span class="text-[10px] text-slate-400 ml-1">09:12 AM</span>
+</div>
+</div>
+<!-- Learner Message -->
+<div class="flex flex-row-reverse gap-4 max-w-3xl ml-auto">
+<div class="size-8 rounded-full bg-primary/20 text-primary flex items-center justify-center text-xs font-bold self-end uppercase">JD</div>
+<div class="flex flex-col gap-1 items-end">
+<div class="bg-primary text-white p-4 rounded-xl rounded-br-none text-sm leading-relaxed">
+                            Hi Sarah! I've been practicing, but I'm getting stuck on how error handling works with <code>async/await</code> compared to <code>.catch()</code>.
+                        </div>
+<span class="text-[10px] text-slate-400 mr-1">09:15 AM</span>
+</div>
+</div>
+<!-- Doubt Card (A tagged question) -->
+<div class="flex flex-row-reverse gap-4 max-w-3xl ml-auto">
+<div class="size-8 rounded-full bg-primary/20 text-primary flex items-center justify-center text-xs font-bold self-end uppercase">JD</div>
+<div class="flex flex-col gap-1 items-end w-full max-w-md">
+<div class="w-full bg-white dark:bg-slate-900 border-2 border-primary/30 rounded-xl overflow-hidden shadow-sm">
+<div class="bg-primary/10 px-4 py-2 border-b border-primary/20 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm font-bold">help</span>
+<span class="text-xs font-bold text-primary uppercase">Active Doubt #42</span>
+</div>
+<span class="text-[10px] bg-amber-100 text-amber-700 px-2 py-0.5 rounded font-bold">UNRESOLVED</span>
+</div>
+<div class="p-4 text-sm leading-relaxed">
+                                Does the <code>try/catch</code> block catch errors from internal <code>await</code> calls or do I need nested blocks for each one?
+                            </div>
+</div>
+<span class="text-[10px] text-slate-400 mr-1">09:16 AM</span>
+</div>
+</div>
+<!-- Tutor Response to Doubt -->
+<div class="flex gap-4 max-w-3xl">
+<img alt="" class="size-8 rounded-full object-cover self-end" data-alt="Sarah mentor avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtZfOc_MYnLXBFpEmEtp-KsfI9v5FnpKnCbiA9Ua4zz3GxE0frWKnhvfV4AuZkwr49mshXCS-c4Q5Zc6z9KNUsQ4VB4tsunWbB858xcBH6em5t-6SAa8hex-V-fkZCx3kJZDtck3uhpSqAcL-DxBUZewvkL23f86fGdVJRJqN4fACdjH7yshvcCQoG7boyxvAkiX8691A6cnSSHPaPDTvKBNRJJ3ReNhFnBvN0Jwqh2Hgw242TMDI_2V-CkZOZM9mkafjHyfWm3ND6"/>
+<div class="flex flex-col gap-1 items-start">
+<div class="bg-slate-100 dark:bg-slate-800 p-4 rounded-xl rounded-bl-none text-sm leading-relaxed">
+<p class="font-bold text-primary mb-2">Replying to Doubt #42</p>
+                            Great question! A single <code>try/catch</code> can handle multiple <code>await</code> calls. If any of them fail, the execution jumps straight to the <code>catch</code>. Check this diagram I uploaded:
+                            <div class="mt-4 border border-slate-200 dark:border-slate-700 rounded-lg overflow-hidden bg-white dark:bg-slate-900">
+<div class="aspect-video bg-slate-50 dark:bg-slate-800 flex items-center justify-center p-4">
+<div class="text-center">
+<span class="material-symbols-outlined text-4xl text-slate-300">image</span>
+<p class="text-xs text-slate-400 mt-1">Error_Handling_Flow.png</p>
+</div>
+</div>
+<div class="px-3 py-2 border-t border-slate-200 dark:border-slate-700 flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/50">
+<span class="text-xs font-medium text-slate-500">1.2 MB</span>
+<button class="text-primary text-xs font-bold hover:underline">Download</button>
+</div>
+</div>
+</div>
+<span class="text-[10px] text-slate-400 ml-1">09:20 AM</span>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-6 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950">
+<div class="max-w-4xl mx-auto">
+<div class="bg-slate-100 dark:bg-slate-900 rounded-xl p-2">
+<textarea class="w-full bg-transparent border-none focus:ring-0 resize-none px-4 pt-2 text-sm min-h-[44px]" placeholder="Type your message here..." rows="2"></textarea>
+<div class="flex items-center justify-between mt-2 border-t border-slate-200 dark:border-slate-800 pt-2 px-2">
+<div class="flex items-center gap-1">
+<button class="p-2 rounded-lg text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<button class="p-2 rounded-lg text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined">mood</span>
+</button>
+<div class="h-6 w-px bg-slate-200 dark:bg-slate-800 mx-1"></div>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-primary hover:bg-primary/10 transition-colors">
+<span class="material-symbols-outlined text-lg">contact_support</span>
+<span class="text-xs font-bold uppercase tracking-wider">Ask a Doubt</span>
+</button>
+</div>
+<button class="bg-primary text-white size-10 flex items-center justify-center rounded-lg hover:bg-blue-700 transition-all shadow-md active:scale-95">
+<span class="material-symbols-outlined text-xl">send</span>
+</button>
+</div>
+</div>
+<p class="text-[10px] text-slate-400 mt-3 text-center">Press Shift + Enter for a new line</p>
+</div>
+</div>
+</main>
+<!-- Sidebar: Safety & Context -->
+<aside class="w-80 flex-shrink-0 border-l border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 flex flex-col">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800">
+<h3 class="font-bold text-sm uppercase tracking-widest text-slate-400">Context Panel</h3>
+</div>
+<div class="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-8">
+<!-- Safety Tips Section -->
+<section>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">gpp_maybe</span>
+<h4 class="font-bold text-sm">Learning Safety</h4>
+</div>
+<ul class="space-y-3">
+<li class="flex gap-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-xs text-primary mt-0.5">verified_user</span>
+                            Keep all communication and files within SkillSwap to ensure platform protection.
+                        </li>
+<li class="flex gap-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-xs text-primary mt-0.5">verified_user</span>
+                            Avoid sharing personal contact info like phone numbers or home addresses.
+                        </li>
+<li class="flex gap-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined text-xs text-primary mt-0.5">verified_user</span>
+                            Payments are only secure when processed through our official portal.
+                        </li>
+</ul>
+</section>
+<div class="h-px bg-slate-200 dark:bg-slate-800"></div>
+<!-- Pinned Resources Section -->
+<section>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary">push_pin</span>
+<h4 class="font-bold text-sm">Pinned Resources</h4>
+</div>
+<div class="space-y-3">
+<div class="group p-3 bg-white dark:bg-slate-950 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-primary transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="bg-red-50 dark:bg-red-900/20 p-2 rounded">
+<span class="material-symbols-outlined text-red-500 text-lg">picture_as_pdf</span>
+</div>
+<div class="min-w-0">
+<p class="text-[11px] font-bold truncate">ES6_Cheatsheet.pdf</p>
+<p class="text-[10px] text-slate-500">Added by Sarah • 2d ago</p>
+</div>
+</div>
+</div>
+<div class="group p-3 bg-white dark:bg-slate-950 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-primary transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<div class="bg-blue-50 dark:bg-blue-900/20 p-2 rounded">
+<span class="material-symbols-outlined text-blue-500 text-lg">link</span>
+</div>
+<div class="min-w-0">
+<p class="text-[11px] font-bold truncate">MDN Docs: Promises</p>
+<p class="text-[10px] text-slate-500">External Documentation</p>
+</div>
+</div>
+</div>
+</div>
+<button class="w-full mt-4 text-xs font-bold text-primary hover:underline">View All Files</button>
+</section>
+<div class="h-px bg-slate-200 dark:bg-slate-800"></div>
+<!-- Guidelines -->
+<section class="bg-primary/5 p-4 rounded-xl border border-primary/10">
+<h4 class="font-bold text-xs mb-2 text-primary">Pro Tip</h4>
+<p class="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
+                        Tagging your question as a <strong>Doubt</strong> helps Sarah track your progress and ensures you get a detailed response.
+                    </p>
+</section>
+</div>
+<div class="p-6 border-t border-slate-200 dark:border-slate-800">
+<button class="w-full flex items-center justify-center gap-2 py-2 border border-slate-200 dark:border-slate-800 text-slate-500 text-xs font-bold rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-sm">report_problem</span>
+                    Report an Issue
+                </button>
+</div>
+</aside>
+</div>
+</body></html>

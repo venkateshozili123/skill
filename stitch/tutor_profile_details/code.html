@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Tutor Profile - SkillSwap</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .sticky-sidebar {
+            position: sticky;
+            top: 2rem;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#0e121b]">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 w-full border-b border-solid border-[#e7ebf3] bg-white/80 backdrop-blur-md px-6 lg:px-20 py-3">
+<div class="max-w-[1200px] mx-auto flex items-center justify-between">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-primary">
+<div class="size-8">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-[#0e121b] text-xl font-bold leading-tight tracking-tight">SkillSwap</h2>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-[#4d6599] hover:text-primary text-sm font-semibold transition-colors" href="#">Find Tutors</a>
+<a class="text-[#4d6599] hover:text-primary text-sm font-semibold transition-colors" href="#">My Classes</a>
+<a class="text-[#4d6599] hover:text-primary text-sm font-semibold transition-colors" href="#">Messages</a>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden sm:flex items-center bg-[#e7ebf3] rounded-xl px-3 py-1.5 border border-transparent focus-within:border-primary/30 transition-all">
+<span class="material-symbols-outlined text-[#4d6599] text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48 placeholder:text-[#4d6599]" placeholder="Search skills..." type="text"/>
+</div>
+<div class="size-10 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Student profile thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBm08Jotnv_eeYDYk-NdWPjTgVSjSww1bx7fNtpcyHm9kcoiwERSnAG69J-XL8avT4SjHyyod_1br7G5-bcp3Y0AENSaATKfkDqvRvPYnuOO8frJNdOyIktYPQ7djaIrSI0F8TVkIyPw1ATGGH47UVO8GVaMfLQD6_xuf9182uxHdGNjJUmOEfm3c0Ts8mAZM13AM4Nr8Dl50333DQQKp8nOPlFMCQLRfoCDlWzjmisQ608K3kbEPFTM_IgobLFOzc-hFORWB274TYN"/>
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-[1200px] mx-auto px-6 lg:px-20 py-8">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 mb-8 text-sm font-medium text-[#4d6599]">
+<a class="hover:text-primary flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+                Tutor List
+            </a>
+<span>/</span>
+<span class="text-[#0e121b]">Sarah Jenkins</span>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+<!-- Left Column: Content -->
+<div class="lg:col-span-2 space-y-10">
+<!-- Hero Section -->
+<section class="flex flex-col md:flex-row gap-8 items-start">
+<div class="relative group">
+<div class="size-32 md:size-40 rounded-xl overflow-hidden shadow-lg border-4 border-white">
+<img class="w-full h-full object-cover" data-alt="Professional portrait of tutor Sarah Jenkins" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAly1YvlMUTEXC0jX5M3Q8KkvS0pmfaaI9E-7f5LUTbNSdMImrf3q5PTuJ_FqY42LLWID-iDSOeJ5INlOK034n47J2SY3JTMn3NVTywsFNedQdmYhXJRP_TMvmKFIruyIapXMhb16_q2Wr6hrNZsPDtqwK03dGfR08MxSpOYU05AnP70GwJ2XO-wpn9oxX1YNURhxauipubX3JqQWRJzAJjGJ1m-1TeR2kWv5obn0jH3yGVD5XffLAKcihuZoAuiBFVUxAiopvRGUyB"/>
+</div>
+<div class="absolute -bottom-2 -right-2 bg-primary text-white rounded-full p-1.5 shadow-md border-2 border-white flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px] font-bold">verified</span>
+</div>
+</div>
+<div class="flex-1 space-y-2">
+<div class="flex items-center gap-3">
+<h1 class="text-3xl md:text-4xl font-bold tracking-tight">Sarah Jenkins</h1>
+<span class="hidden md:inline-flex px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider border border-primary/20">Verified Professional</span>
+</div>
+<p class="text-xl text-primary font-semibold">Expert UI/UX Designer &amp; Product Strategist</p>
+<div class="flex flex-wrap items-center gap-4 text-[#4d6599] text-sm pt-2">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+                                San Francisco, CA
+                            </div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">language</span>
+                                English, Spanish
+                            </div>
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-yellow-500 fill-1">star</span>
+<span class="font-bold text-[#0e121b]">4.9</span> (124 reviews)
+                            </div>
+</div>
+</div>
+</section>
+<!-- Stats Grid -->
+<section class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-white rounded-xl p-5 border border-[#e7ebf3] hover:border-primary/30 transition-all text-center">
+<span class="material-symbols-outlined text-primary mb-2">history_edu</span>
+<p class="text-2xl font-bold block">500+</p>
+<p class="text-xs text-[#4d6599] font-medium uppercase tracking-wide">Hours Taught</p>
+</div>
+<div class="bg-white rounded-xl p-5 border border-[#e7ebf3] hover:border-primary/30 transition-all text-center">
+<span class="material-symbols-outlined text-primary mb-2">group</span>
+<p class="text-2xl font-bold block">120+</p>
+<p class="text-xs text-[#4d6599] font-medium uppercase tracking-wide">Students</p>
+</div>
+<div class="bg-white rounded-xl p-5 border border-[#e7ebf3] hover:border-primary/30 transition-all text-center">
+<span class="material-symbols-outlined text-primary mb-2">speed</span>
+<p class="text-2xl font-bold block">&lt; 2h</p>
+<p class="text-xs text-[#4d6599] font-medium uppercase tracking-wide">Response Time</p>
+</div>
+<div class="bg-white rounded-xl p-5 border border-[#e7ebf3] hover:border-primary/30 transition-all text-center">
+<span class="material-symbols-outlined text-primary mb-2">workspace_premium</span>
+<p class="text-2xl font-bold block">8 yrs</p>
+<p class="text-xs text-[#4d6599] font-medium uppercase tracking-wide">Experience</p>
+</div>
+</section>
+<!-- About Me -->
+<section class="space-y-4">
+<h3 class="text-xl font-bold border-b border-[#e7ebf3] pb-2">About Me</h3>
+<div class="text-[#4d6599] leading-relaxed space-y-4">
+<p>Hi, I'm Sarah! I've spent the last 8 years leading design teams at top Silicon Valley startups. My mission is to bridge the gap between aesthetic design and functional product strategy.</p>
+<p>In our sessions, we won't just move pixels around. We'll dive into the "why" behind design decisions, learn how to build scalable design systems in Figma, and prepare you for high-stakes portfolio reviews.</p>
+</div>
+</section>
+<!-- Skills -->
+<section class="space-y-4">
+<h3 class="text-xl font-bold border-b border-[#e7ebf3] pb-2">Skills &amp; Expertise</h3>
+<div class="flex flex-wrap gap-2">
+<span class="px-4 py-2 bg-primary/5 text-primary rounded-lg text-sm font-semibold border border-primary/10">UI/UX Design</span>
+<span class="px-4 py-2 bg-primary/5 text-primary rounded-lg text-sm font-semibold border border-primary/10">Figma Mastery</span>
+<span class="px-4 py-2 bg-primary/5 text-primary rounded-lg text-sm font-semibold border border-primary/10">User Research</span>
+<span class="px-4 py-2 bg-primary/5 text-primary rounded-lg text-sm font-semibold border border-primary/10">React for Designers</span>
+<span class="px-4 py-2 bg-primary/5 text-primary rounded-lg text-sm font-semibold border border-primary/10">Visual Branding</span>
+<span class="px-4 py-2 bg-primary/5 text-primary rounded-lg text-sm font-semibold border border-primary/10">Design Systems</span>
+<span class="px-4 py-2 bg-primary/5 text-primary rounded-lg text-sm font-semibold border border-primary/10">Prototyping</span>
+</div>
+</section>
+<!-- Reviews -->
+<section class="space-y-6">
+<div class="flex items-center justify-between border-b border-[#e7ebf3] pb-2">
+<h3 class="text-xl font-bold">Student Testimonials</h3>
+<div class="flex items-center gap-1 text-primary">
+<span class="text-sm font-bold">View All</span>
+<span class="material-symbols-outlined text-[16px]">open_in_new</span>
+</div>
+</div>
+<div class="space-y-4">
+<!-- Review 1 -->
+<div class="p-6 bg-white rounded-xl border border-[#e7ebf3] space-y-3 shadow-sm">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="size-10 rounded-full bg-[#f6f6f8] overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Reviewer Marcus Chen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAzSyTOnnAnn7QBuMWVm1ZyCFI4YEwQf6fWfyvgSm3aDsHmrG8OnyL_XnP5USBYNeGgcIukrJwn2DfsxJAHC-ooVQpxGl9E87Tqwpvk51ASScNEJo04GV81I05_fSV-4eE025kEDS78FEOovbdV4x9lBW7ZC9lwx9dNdh8IAHslvd9kBfydOnJt0C5Lkc0XKNvAMnncYJHK9ONVBYqzgcxb7yZ67Nd5jEv9gvNT7lr8YKiwNT0NojCNeWkC9gznPzSdfzeNemD9ece"/>
+</div>
+<div>
+<p class="font-bold text-sm">Marcus Chen</p>
+<p class="text-xs text-[#4d6599]">2 weeks ago • Figma Advanced</p>
+</div>
+</div>
+<div class="flex text-yellow-500">
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+</div>
+</div>
+<p class="text-[#4d6599] text-sm italic">"Sarah is an incredible mentor. She helped me restructure my portfolio which led to 3 job offers in one month! Her feedback is direct and extremely actionable."</p>
+</div>
+<!-- Review 2 -->
+<div class="p-6 bg-white rounded-xl border border-[#e7ebf3] space-y-3 shadow-sm">
+<div class="flex justify-between items-start">
+<div class="flex gap-3">
+<div class="size-10 rounded-full bg-[#f6f6f8] overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Reviewer Elena Rodriguez" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz2L4bHdKISjB_iW9r0uFn1wGdK1fu7c5hR2PN5sJ1WwdX20lyVYjQlb-xeZAboUm-CvDoVWXq6nySCK2gsimP4m8fmzFAgzmKksbfQpG_ycj4Jp0O5XHaCZ1_WI00s6FP-xNBMUgREV1ez_VWxJ4C0Ja8dak_rrmc7X8dCs9LubRq0O8RE8vqZHhh_44MWB9TLyvuUU9UCbFcql8ft0vJRpLi1nkmIBR0HGNc7-345ElwRJmc15xif50PDp8u-iLAKP5lTWDl3Ugs"/>
+</div>
+<div>
+<p class="font-bold text-sm">Elena Rodriguez</p>
+<p class="text-xs text-[#4d6599]">1 month ago • Intro to UX</p>
+</div>
+</div>
+<div class="flex text-yellow-500">
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+<span class="material-symbols-outlined text-[18px] fill-1">star</span>
+</div>
+</div>
+<p class="text-[#4d6599] text-sm italic">"Patient and knowledgeable. I was a total beginner and Sarah made complex design concepts feel simple and intuitive. Highly recommend for any skill level."</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Sidebar (Sticky) -->
+<aside class="lg:col-span-1">
+<div class="sticky-sidebar space-y-6">
+<div class="bg-white rounded-xl p-8 border border-primary/20 shadow-xl shadow-primary/5 space-y-6">
+<div class="flex items-end justify-between">
+<div>
+<p class="text-[#4d6599] text-sm font-semibold uppercase tracking-wider">Rate per hour</p>
+<h4 class="text-4xl font-bold text-primary">$60<span class="text-lg text-[#4d6599] font-normal">/hr</span></h4>
+</div>
+<div class="bg-green-100 text-green-700 px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+                                Available Now
+                            </div>
+</div>
+<div class="space-y-3">
+<button class="w-full py-4 bg-primary text-white font-bold rounded-xl shadow-lg shadow-primary/30 hover:bg-primary/90 transition-all active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">calendar_today</span>
+                                Schedule Session
+                            </button>
+<button class="w-full py-4 bg-white border-2 border-primary text-primary font-bold rounded-xl hover:bg-primary/5 transition-all active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">videocam</span>
+                                Book 15m Demo
+                            </button>
+</div>
+<div class="pt-4 space-y-4 border-t border-[#e7ebf3]">
+<div class="flex items-center gap-3 text-sm font-medium">
+<span class="material-symbols-outlined text-green-600">shield</span>
+                                100% Satisfaction Guarantee
+                            </div>
+<div class="flex items-center gap-3 text-sm font-medium">
+<span class="material-symbols-outlined text-primary">schedule</span>
+                                Flexible Cancellation
+                            </div>
+<div class="flex items-center gap-3 text-sm font-medium">
+<span class="material-symbols-outlined text-[#4d6599]">credit_card</span>
+                                Secure Payments via SkillSwap
+                            </div>
+</div>
+</div>
+<!-- Additional Sidebar Card -->
+<div class="bg-[#e7ebf3]/50 rounded-xl p-6 border border-[#e7ebf3] space-y-4">
+<h5 class="font-bold text-[#0e121b]">Interested in Group Classes?</h5>
+<p class="text-sm text-[#4d6599]">Sarah also hosts weekly workshops on "Figma Design Systems" for $25/seat.</p>
+<a class="inline-flex items-center gap-1 text-sm font-bold text-primary hover:underline" href="#">
+                            View Workshop Schedule
+                            <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</a>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<footer class="bg-white border-t border-[#e7ebf3] mt-20 py-12">
+<div class="max-w-[1200px] mx-auto px-6 lg:px-20 text-center space-y-6">
+<div class="flex items-center justify-center gap-3 text-primary opacity-60 grayscale hover:grayscale-0 transition-all cursor-default">
+<div class="size-6">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M24 0.757355L47.2426 24L24 47.2426L0.757355 24L24 0.757355ZM21 35.7574V12.2426L9.24264 24L21 35.7574Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold">SkillSwap</h2>
+</div>
+<p class="text-[#4d6599] text-sm">© 2024 SkillSwap Marketplace Inc. All rights reserved.</p>
+<div class="flex justify-center gap-8 text-[#4d6599] text-xs font-semibold uppercase tracking-widest">
+<a class="hover:text-primary" href="#">Privacy</a>
+<a class="hover:text-primary" href="#">Terms</a>
+<a class="hover:text-primary" href="#">Support</a>
+<a class="hover:text-primary" href="#">Trust &amp; Safety</a>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SkillSwap Admin | Payment Control</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2463eb",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111621",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="flex min-h-screen">
+<!-- Sidebar Navigation -->
+<aside class="w-64 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col fixed h-full z-50">
+<div class="p-6 flex items-center gap-3">
+<div class="bg-primary size-10 rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div>
+<h1 class="font-bold text-lg leading-none">SkillSwap</h1>
+<p class="text-xs text-slate-500 font-medium">Admin Console</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1 mt-4">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">group</span>
+<span class="text-sm font-medium">Users</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">psychology</span>
+<span class="text-sm font-medium">Skills Directory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">account_balance_wallet</span>
+<span class="text-sm font-semibold">Payment Control</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 mt-auto border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 mb-4">
+<div class="size-9 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Admin user avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCU7-D2A9izayitDjagwGiphxyWMhxMJL8VHOg6_Wrt7woz1fjVZo1IrjF0rUJqb5-Wr_CPK7lqOU2n6jWSCOZyMofPBmzEoYOULSHMWeeRDxeiBRgYZM1VBIvoY11Ilac5tvmVkcqNLB9M5aaO0AS9Q-qSfZxWN97pIJKXh9xfxytFTJIz7J9eDWZQJ2V2Pk-jN4ZsJpZc7qYyw93jzDGYtbzb1H__hBhGxTltJYrnLqRQLiJZ927odM9jJdAFrX-lLZQ4rCWeseqJ"/>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-sm font-bold truncate">Alex Rivera</p>
+<p class="text-xs text-slate-500 truncate">Financial Oversight</p>
+</div>
+</div>
+<button class="w-full flex items-center justify-center gap-2 py-2 text-sm font-bold text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined text-sm">logout</span>
+                    Sign Out
+                </button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 ml-64 p-8">
+<!-- Top Header -->
+<header class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+<div>
+<h2 class="text-3xl font-black tracking-tight text-slate-900 dark:text-white">Payment Control</h2>
+<p class="text-slate-500 mt-1 font-medium">Monitor platform revenue, commissions, and provider payouts.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+<input class="pl-10 pr-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-sm w-64 focus:ring-2 focus:ring-primary focus:border-transparent outline-none" placeholder="Search transactions..." type="text"/>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-sm font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-all shadow-sm">
+<span class="material-symbols-outlined text-lg">download</span>
+                        Export Data
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-white rounded-lg text-sm font-bold hover:bg-blue-700 transition-all shadow-md shadow-primary/20">
+<span class="material-symbols-outlined text-lg">add_circle</span>
+                        Manual Payout
+                    </button>
+</div>
+</header>
+<!-- KPI Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+<div class="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="p-2 bg-blue-50 dark:bg-blue-900/20 text-blue-600 rounded-lg">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="text-xs font-bold text-emerald-600 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-xs">trending_up</span> 12.5%
+                        </span>
+</div>
+<p class="text-sm font-medium text-slate-500 mb-1">Total Revenue</p>
+<h3 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">$128,450.00</h3>
+</div>
+<div class="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="p-2 bg-amber-50 dark:bg-amber-900/20 text-amber-600 rounded-lg">
+<span class="material-symbols-outlined">percent</span>
+</div>
+<span class="text-xs font-bold text-emerald-600 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-xs">trending_up</span> 12.5%
+                        </span>
+</div>
+<p class="text-sm font-medium text-slate-500 mb-1">Platform Commission (15%)</p>
+<h3 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">$19,267.50</h3>
+</div>
+<div class="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="p-2 bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 rounded-lg">
+<span class="material-symbols-outlined">outbound</span>
+</div>
+<span class="text-xs font-bold text-rose-600 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-xs">trending_down</span> 2.4%
+                        </span>
+</div>
+<p class="text-sm font-medium text-slate-500 mb-1">Total Payouts</p>
+<h3 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">$109,182.50</h3>
+</div>
+<div class="p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="p-2 bg-rose-50 dark:bg-rose-900/20 text-rose-600 rounded-lg">
+<span class="material-symbols-outlined">assignment_return</span>
+</div>
+<span class="text-xs font-bold text-amber-600 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-xs">info</span> Needs Action
+                        </span>
+</div>
+<p class="text-sm font-medium text-slate-500 mb-1">Active Refund Requests</p>
+<h3 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">12</h3>
+</div>
+</div>
+<!-- Transaction Table Section -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<h4 class="font-bold text-lg">Recent Transactions</h4>
+<div class="flex items-center gap-2">
+<select class="text-sm py-1.5 pl-3 pr-8 bg-slate-50 dark:bg-slate-800 border-none rounded-lg font-medium outline-none focus:ring-1 focus:ring-primary">
+<option>All Statuses</option>
+<option>Completed</option>
+<option>Pending</option>
+<option>Refunded</option>
+</select>
+<select class="text-sm py-1.5 pl-3 pr-8 bg-slate-50 dark:bg-slate-800 border-none rounded-lg font-medium outline-none focus:ring-1 focus:ring-primary">
+<option>Last 30 Days</option>
+<option>Last 7 Days</option>
+<option>Last 24 Hours</option>
+</select>
+</div>
+</div>
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 text-[11px] font-bold uppercase tracking-wider">
+<th class="px-6 py-4">Transaction ID</th>
+<th class="px-6 py-4">Buyer / Seller</th>
+<th class="px-6 py-4">Gross Amount</th>
+<th class="px-6 py-4">Commission (15%)</th>
+<th class="px-6 py-4">Net Payout</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4">Date</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4 font-mono text-xs text-slate-400">#TRX-948210</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">JD</div>
+<div class="text-xs">
+<p class="font-bold text-slate-900 dark:text-slate-100">Jordan D.</p>
+<p class="text-slate-500">to Sarah M.</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-bold text-sm">$450.00</td>
+<td class="px-6 py-4 text-amber-600 text-sm font-medium">$67.50</td>
+<td class="px-6 py-4 text-emerald-600 font-bold text-sm">$382.50</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-tight bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">Completed</span>
+</td>
+<td class="px-6 py-4 text-xs text-slate-500">Oct 24, 2023, 14:32</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4 font-mono text-xs text-slate-400">#TRX-948211</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">MK</div>
+<div class="text-xs">
+<p class="font-bold text-slate-900 dark:text-slate-100">Mike K.</p>
+<p class="text-slate-500">to Elena R.</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-bold text-sm">$1,200.00</td>
+<td class="px-6 py-4 text-amber-600 text-sm font-medium">$180.00</td>
+<td class="px-6 py-4 text-emerald-600 font-bold text-sm">$1,020.00</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-tight bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400">Pending</span>
+</td>
+<td class="px-6 py-4 text-xs text-slate-500">Oct 24, 2023, 12:15</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors bg-rose-50/30 dark:bg-rose-900/10">
+<td class="px-6 py-4 font-mono text-xs text-slate-400">#TRX-948212</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">AS</div>
+<div class="text-xs">
+<p class="font-bold text-slate-900 dark:text-slate-100">Amanda S.</p>
+<p class="text-slate-500">to David W.</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-bold text-sm">$320.00</td>
+<td class="px-6 py-4 text-amber-600 text-sm font-medium">$48.00</td>
+<td class="px-6 py-4 text-slate-400 font-bold text-sm">--</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-tight bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400">Refunded</span>
+</td>
+<td class="px-6 py-4 text-xs text-slate-500">Oct 23, 2023, 09:44</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4 font-mono text-xs text-slate-400">#TRX-948213</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="size-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs">TB</div>
+<div class="text-xs">
+<p class="font-bold text-slate-900 dark:text-slate-100">Tom B.</p>
+<p class="text-slate-500">to Lucas G.</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-bold text-sm">$75.00</td>
+<td class="px-6 py-4 text-amber-600 text-sm font-medium">$11.25</td>
+<td class="px-6 py-4 text-emerald-600 font-bold text-sm">$63.75</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-tight bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">Completed</span>
+</td>
+<td class="px-6 py-4 text-xs text-slate-500">Oct 22, 2023, 18:21</td>
+<td class="px-6 py-4 text-right">
+<button class="p-1.5 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+<p class="text-xs text-slate-500 font-medium">Showing 1 to 4 of 1,245 transactions</p>
+<div class="flex items-center gap-1">
+<button class="size-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<button class="size-8 flex items-center justify-center rounded-lg bg-primary text-white text-xs font-bold">1</button>
+<button class="size-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold">2</button>
+<button class="size-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-bold">3</button>
+<button class="size-8 flex items-center justify-center rounded-lg border border-slate-200 dark:border-slate-800 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Footer Help -->
+<footer class="mt-12 py-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-400">
+<div class="flex items-center gap-4">
+<p>© 2023 SkillSwap Platform Inc.</p>
+<a class="hover:text-primary transition-colors" href="#">Audit Logs</a>
+<a class="hover:text-primary transition-colors" href="#">Refund Policy</a>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">shield_lock</span>
+<span>Secure Admin Session Active</span>
+</div>
+</footer>
+</main>
+</div>
+</body></html>
